@@ -1,0 +1,412 @@
+[
+  {
+    "id": "q01",
+    "question": "What did Dhritarashtra ask Sanjaya about the armies gathered at Kurukshetra?",
+    "gold": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "q02",
+    "question": "What was Arjuna's state of mind when he saw his relatives and teachers on the battlefield?",
+    "gold": [
+      [
+        1,
+        28
+      ]
+    ]
+  },
+  {
+    "id": "q03",
+    "question": "What does Krishna say about grieving for those who are wise and know the nature of the self?",
+    "gold": [
+      [
+        2,
+        11
+      ]
+    ]
+  },
+  {
+    "id": "q04",
+    "question": "How does Krishna explain that the embodied self passes through childhood, youth, and old age?",
+    "gold": [
+      [
+        2,
+        13
+      ]
+    ]
+  },
+  {
+    "id": "q05",
+    "question": "What does Krishna say about the soul being unborn, eternal, and never destroyed?",
+    "gold": [
+      [
+        2,
+        20
+      ]
+    ]
+  },
+  {
+    "id": "q06",
+    "question": "How does Krishna compare changing bodies to changing clothes?",
+    "gold": [
+      [
+        2,
+        22
+      ]
+    ]
+  },
+  {
+    "id": "q07",
+    "question": "What does Krishna teach about performing one's duty without being attached to the results?",
+    "gold": [
+      [
+        2,
+        47
+      ]
+    ]
+  },
+  {
+    "id": "q08",
+    "question": "What does Krishna mean by equanimity in success and failure?",
+    "gold": [
+      [
+        2,
+        48
+      ]
+    ]
+  },
+  {
+    "id": "q09",
+    "question": "How does Krishna describe yoga as skillfulness in action?",
+    "gold": [
+      [
+        2,
+        50
+      ]
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "What happens when a person repeatedly thinks about objects and develops attachment to them?",
+    "gold": [
+      [
+        2,
+        62
+      ]
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "How does attachment eventually lead to anger, delusion, and loss of discrimination?",
+    "gold": [
+      [
+        2,
+        63
+      ]
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "How does Krishna describe the person who remains peaceful despite desires entering the mind?",
+    "gold": [
+      [
+        2,
+        70
+      ]
+    ]
+  },
+  {
+    "id": "q13",
+    "question": "Does anyone remain completely inactive even for a moment, according to Krishna?",
+    "gold": [
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "q14",
+    "question": "Why should a person perform their prescribed duty instead of avoiding action?",
+    "gold": [
+      [
+        3,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "q15",
+    "question": "What does Krishna say about performing action without attachment?",
+    "gold": [
+      [
+        3,
+        19
+      ]
+    ]
+  },
+  {
+    "id": "q16",
+    "question": "Why does Krishna say that great people should act as examples for others?",
+    "gold": [
+      [
+        3,
+        21
+      ]
+    ]
+  },
+  {
+    "id": "q17",
+    "question": "How should one dedicate all actions to Krishna while remaining free from ego and expectation?",
+    "gold": [
+      [
+        3,
+        30
+      ]
+    ]
+  },
+  {
+    "id": "q18",
+    "question": "When does Krishna say that He manifests Himself in the world?",
+    "gold": [
+      [
+        4,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "q19",
+    "question": "For what purpose does Krishna say that He appears age after age?",
+    "gold": [
+      [
+        4,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "q20",
+    "question": "What does Krishna recommend regarding approaching a wise teacher and asking questions?",
+    "gold": [
+      [
+        4,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "q21",
+    "question": "What does Krishna say about knowledge as a means of overcoming ignorance?",
+    "gold": [
+      [
+        4,
+        38
+      ]
+    ]
+  },
+  {
+    "id": "q22",
+    "question": "What does Krishna say about offering actions to the Supreme without attachment?",
+    "gold": [
+      [
+        5,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "q23",
+    "question": "What does Krishna advise a person to do when the mind needs to be lifted or controlled?",
+    "gold": [
+      [
+        6,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "q24",
+    "question": "What does Krishna say about the mind being a friend or an enemy?",
+    "gold": [
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "q25",
+    "question": "What should a practitioner do when the restless mind wanders away during meditation?",
+    "gold": [
+      [
+        6,
+        26
+      ]
+    ]
+  },
+  {
+    "id": "q26",
+    "question": "What does Krishna say about controlling the restless and turbulent mind?",
+    "gold": [
+      [
+        6,
+        35
+      ]
+    ]
+  },
+  {
+    "id": "q27",
+    "question": "What does Krishna promise to devotees who constantly think of Him and worship Him with devotion?",
+    "gold": [
+      [
+        9,
+        22
+      ]
+    ]
+  },
+  {
+    "id": "q28",
+    "question": "What simple offerings does Krishna say can be made to Him with devotion?",
+    "gold": [
+      [
+        9,
+        26
+      ]
+    ]
+  },
+  {
+    "id": "q29",
+    "question": "How does Krishna describe Himself as the self seated in the hearts of all beings?",
+    "gold": [
+      [
+        10,
+        20
+      ]
+    ]
+  },
+  {
+    "id": "q30",
+    "question": "What does Krishna say when Arjuna asks about the destruction of the warriors in the cosmic form?",
+    "gold": [
+      [
+        11,
+        32
+      ]
+    ]
+  },
+  {
+    "id": "q31",
+    "question": "How does Krishna describe the qualities of a devotee who is dear to Him?",
+    "gold": [
+      [
+        12,
+        13
+      ]
+    ]
+  },
+  {
+    "id": "q32",
+    "question": "What kind of person does Krishna say is not agitated by others and does not agitate others?",
+    "gold": [
+      [
+        12,
+        15
+      ]
+    ]
+  },
+  {
+    "id": "q33",
+    "question": "Which qualities does Krishna identify as knowledge, beginning with humility and absence of pride?",
+    "gold": [
+      [
+        13,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "q34",
+    "question": "What are the three qualities, or gunas, that Krishna says arise from material nature?",
+    "gold": [
+      [
+        14,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "q35",
+    "question": "How can a person transcend the three gunas according to Krishna?",
+    "gold": [
+      [
+        14,
+        26
+      ]
+    ]
+  },
+  {
+    "id": "q36",
+    "question": "How does Krishna describe individual souls in relation to Himself?",
+    "gold": [
+      [
+        15,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "q37",
+    "question": "What three things does Krishna identify as the gates leading to self-destruction?",
+    "gold": [
+      [
+        16,
+        21
+      ]
+    ]
+  },
+  {
+    "id": "q38",
+    "question": "What does Krishna say determines a person's faith?",
+    "gold": [
+      [
+        17,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "q39",
+    "question": "How can a person attain perfection by worshipping the source from which all beings arise?",
+    "gold": [
+      [
+        18,
+        46
+      ]
+    ]
+  },
+  {
+    "id": "q40",
+    "question": "What does Krishna say about surrendering to Him and taking refuge in Him?",
+    "gold": [
+      [
+        18,
+        66
+      ]
+    ]
+  },
+  {
+    "id": "q41",
+    "question": "What does Sanjaya say about the presence of Krishna and Arjuna and the resulting victory and righteousness?",
+    "gold": [
+      [
+        18,
+        78
+      ]
+    ]
+  }
+]

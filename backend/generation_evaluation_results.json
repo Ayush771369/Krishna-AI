@@ -1,0 +1,950 @@
+[
+  {
+    "id": "q01",
+    "question": "What does Krishna say about the nature of the soul?",
+    "gold_verse": [
+      1,
+      1
+    ],
+    "answer": "Krishna describes the soul (ātman) as the true knower, distinct from the body and the mind. It is the **eternal witness** that experiences pleasure and pain, while the material world (prakṛti) serves only as the cause of the body and its senses【13.21】.  \n\nThe soul does not arise, change, or cease; it remains unchanged through birth and death. Because it is beyond the material field, no god or demon can fully comprehend its manifest nature【10.14】.  \n\nThus, steadiness comes from recognizing that our identity is the unalterable soul, not the fleeting circumstances of the body. When actions are performed with this awareness, attachment loosens and inner peace follows.",
+    "citations": [
+      [
+        13,
+        21
+      ],
+      [
+        10,
+        14
+      ]
+    ],
+    "grounded_citations": [
+      [
+        13,
+        21
+      ],
+      [
+        10,
+        14
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 2,
+    "answer_relevance": 4,
+    "faithfulness_reason": "Many statements (eternal witness, soul never arising or ceasing, and that gods/demons cannot comprehend the soul) are not supported by the provided verses; the verses only link the soul to pleasure/pain and do not discuss its eternality or incomprehensibility.",
+    "relevance_reason": "The answer addresses the question about the soul’s nature, but adds unsupported details and extra material, making it only partially aligned with the retrieved context.",
+    "latency_ms": 9531.83
+  },
+  {
+    "id": "q02",
+    "question": "What does Krishna teach about the imperishable nature of the soul?",
+    "gold_verse": [
+      1,
+      28
+    ],
+    "answer": "Krishna describes the soul (the kutastha or aksara) as the unchanging reality that underlies every body. It is not born, nor does it die; it merely witnesses the cycles of birth and loss.  \n\nIn the Gita the imperishable is repeatedly contrasted with the perishable. The mutable world of form—thought, feeling, circumstance—passes away, while the self remains untouched (15.16). This self is identified with the supreme, immutable Brahman that animates all creation (8.3).  \n\nGreat‑souled beings recognize this truth and fix their mind on that eternal source, worshiping with single‑pointed focus (9.13). When we see ourselves as that steady witness, attachment to outcomes loosens, and action can be performed without the turmoil of loss or gain.  \n\nSo, the teaching is simple: the soul is never altered; it is the silent anchor beneath every change. Align your thoughts with that anchor, act responsibly, and let the results fall away. This steadiness brings the peace the Gita calls true yoga.",
+    "citations": [
+      [
+        15,
+        16
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        13
+      ]
+    ],
+    "grounded_citations": [
+      [
+        15,
+        16
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        13
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Most statements about the soul as unchanging, imperishable, and identified with Brahman are directly supported by verses 15.16, 8.3, and 9.13; minor extrapolations about practice are not in the retrieved text.",
+    "relevance_reason": "The answer directly addresses Krishna's teaching on the imperishable nature of the soul, providing a clear and focused explanation.",
+    "latency_ms": 2223.55
+  },
+  {
+    "id": "q03",
+    "question": "What does Krishna say about performing one's duty?",
+    "gold_verse": [
+      2,
+      11
+    ],
+    "answer": "Krishna teaches that the most reliable path is to follow **your own prescribed duty (svadharma)**, even if it is performed imperfectly. Acting in alignment with the nature you were born with avoids the fear and confusion that arise from taking on another’s role.  \n\nWhen you devote yourself to this personal duty, the mind steadies, and **perfection arises from the dedication to the work itself**, not from the results it yields. The act of disciplined action, performed without selfish attachment, becomes the vehicle for inner growth.  \n\nIf effort wanes or the mind drifts, the consequence is not loss of faith but a reminder to return to purposeful work. Strengthen the habit of attending to your own tasks; let the outcome be secondary. In this way the mind is trained, anxiety lessens, and a steady heart finds its natural peace.  \n\n(See G‑3.35, G‑18.45, G‑18.47.)",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Most statements (own duty even if imperfect, devotion leads to perfection) are directly supported by the verses, but the claim about waning effort being merely a reminder and the emphasis on selfless attachment are not found in the retrieved context.",
+    "relevance_reason": "The answer directly addresses Krishna's teaching on performing one's duty, summarizing the key points from the cited verses.",
+    "latency_ms": 1972.0
+  },
+  {
+    "id": "q04",
+    "question": "What does Krishna say about controlling the senses?",
+    "gold_verse": [
+      2,
+      13
+    ],
+    "answer": "Krishna teaches that the mind must first master the senses. When the senses are restrained, the mind can settle on the Divine and act without clinging to results. This disciplined state is the beginning of Karma‑yoga—working through the organs of action while remaining unattached.  \n\nPractice steadiness daily: notice when desire pulls you, pause, and return the focus to purposeful duty rather than fleeting pleasure. Over time, the habit of restraint becomes as natural as breathing, and the mind grows less turbulent.  \n\nIn this way, the senses become tools rather than masters, and your actions acquire the clarity and calm that Krishna calls the mark of a steady‑minded practitioner.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer correctly cites Krishna’s statements about restraining the senses and linking it to Karma‑yoga, but adds practical advice that is not present in the retrieved verses.",
+    "relevance_reason": "The response directly addresses the question about what Krishna says regarding control of the senses.",
+    "latency_ms": 2276.67
+  },
+  {
+    "id": "q05",
+    "question": "What is the importance of performing action without attachment?",
+    "gold_verse": [
+      2,
+      20
+    ],
+    "answer": "Acting without attachment steadies the mind. When you do your duty for its own sake, the restless tug of desire and fear of loss fades, and you remain unperturbed by success or failure. This inner calm lets you work efficiently, because attention stays on the task, not on imagined rewards.\n\nDetachment also frees you from the chain of results. The mind that constantly evaluates outcomes becomes a source of anxiety; a mind that offers its actions without expectation stays clear, like a lotus leaf untouched by water. In that clarity, you serve the larger welfare without being swayed by personal gain.\n\nThus, performing action without attachment cultivates purity of intent, preserves mental equilibrium, and paves the way toward the higher purpose that lies beyond individual results.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Most statements (attaining the Supreme, purity, lotus‑leaf metaphor) are directly supported by the verses, but claims about efficiency and inner calm are not explicitly mentioned.",
+    "relevance_reason": "The answer directly addresses why acting without attachment is important, matching the question.",
+    "latency_ms": 9485.66
+  },
+  {
+    "id": "q06",
+    "question": "What does Krishna say about desire and anger?",
+    "gold_verse": [
+      2,
+      22
+    ],
+    "answer": "Krishna points to desire and anger as the chief obstacles to inner steadiness.  \nIn 3.37 he calls them products of the restless quality rajas, a “great devourer” that leads to sin.  \nWhen the mind dwells on sense‑objects, attachment follows, then desire, and finally anger (2.62).  \n\nThese forces open the door to deeper ruin; together with greed they are described as the three gates to hell (16.21).  \nA person who frees himself from them, who trains the mind and acts without clinging to outcomes, draws near to the peace of Brahman (5.26, 18.53).  \n\nThe practical step is simple: notice whenever a thought pulls you toward a want or a grudge, and let it pass without feeding it.  Turn the attention back to the present action, performed with discipline but without the claim of “this is mine.”  In that quiet focus the fire of desire and anger loses its grip, and steadiness grows.",
+    "citations": [
+      [
+        2,
+        62
+      ],
+      [
+        16,
+        21
+      ]
+    ],
+    "grounded_citations": [
+      [
+        2,
+        62
+      ],
+      [
+        16,
+        21
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer correctly cites verses where Krishna describes desire and anger as enemies and obstacles, but adds practical advice that is not present in the retrieved context.",
+    "relevance_reason": "The response directly answers the question by summarizing Krishna's teachings on desire and anger.",
+    "latency_ms": 14433.32
+  },
+  {
+    "id": "q07",
+    "question": "What does Krishna teach about performing one's duty without being attached to the results?",
+    "gold_verse": [
+      2,
+      47
+    ],
+    "answer": "Krishna says that the proper way to work is to do what is required of you, **not because you hope for a particular result, but because the action itself is your duty**.  \n\nWhen you detach from the fruit, the mind stays steady; it does not swing with success or failure. This steadiness is what he calls the true yogi—someone who acts, yet is not ruled by the outcome.\n\nThe focus, therefore, is on the quality of the effort, not on how it is rewarded. By offering the work itself, you keep the heart free from anxiety and ego, allowing you to act consistently even when the results are uncertain.\n\nApply this by choosing a task that aligns with your nature, performing it sincerely, and then letting go of any expectation about what will follow. The peace that follows is the “Supreme” Krishna mentions—a freedom that comes from disciplined, unattached action.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Core statements about performing duty without attachment and attaining the Supreme are supported by verses 3.19 and 6.1, but the claim about the mind staying steady is not directly in the retrieved context.",
+    "relevance_reason": "The answer directly addresses Krishna's teaching on duty without attachment and provides a clear explanation.",
+    "latency_ms": 14937.64
+  },
+  {
+    "id": "q08",
+    "question": "What does Krishna say about the person who is free from desire?",
+    "gold_verse": [
+      2,
+      48
+    ],
+    "answer": "Krishna describes a desire‑free person as one whose mind rests undisturbed in the Self.  \nWhen craving for objects has ceased, the intellect becomes steady, unshaken by pleasure or pain, and the heart no longer clings to “mine.” Such a mind is disciplined, free from anger and fear, and therefore ready for true yoga—union with the inner Self.\n\nIn that state the soul approaches the ultimate peace of Brahman. The mind’s calmness brings freedom from evil and the attainment of lasting bliss, qualities Krishna calls the mark of a sage.  \n\nThus, freedom from desire is not merely the absence of wanting; it is the foundation for inner steadiness, self‑realisation, and the doorway to the highest knowledge.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Most statements (mind at rest in the Self, free from craving, free from anger/fear, fit for yoga, close to Brahman, called a sage) are directly supported by the verses, but claims about \"freedom from evil\" and \"lasting bliss\" are not explicitly present in the retrieved context.",
+    "relevance_reason": "The answer directly addresses what Krishna says about a desire‑free person, summarizing the relevant teachings.",
+    "latency_ms": 15280.65
+  },
+  {
+    "id": "q09",
+    "question": "What does Krishna say about sacrifice?",
+    "gold_verse": [
+      2,
+      50
+    ],
+    "answer": "Krishna presents sacrifice as the natural backdrop of all action.  \nWhen we act, the very impulse originates from the immutable Self; that same Self is present wherever we offer our deeds as self‑less service. In this sense, every purposeful act becomes a form of sacrifice, aligning us with the all‑pervading spirit.\n\nHe also lists sacrifice among the qualities that steadies the mind—alongside fearlessness, purity, self‑control and study. It is not an external ritual performed for reward, but a disciplined offering of our effort, free of attachment to results.\n\nThus, to understand sacrifice, look first to the intention behind your work. When you perform your duties with awareness, offering the outcome to the larger order, the act itself becomes the sacrificial bridge that links individual effort to the timeless source. This perspective transforms ordinary tasks into a steady, inner practice rather than a separate, occasional ceremony.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 3,
+    "answer_relevance": 4,
+    "faithfulness_reason": "The answer correctly cites Krishna’s view that sacrifice underlies all action (3.15) and that it is listed among virtues (16.1), but adds unsupported interpretations (e.g., every act becomes sacrifice, “steadies the mind”) and omits Krishna’s statement that he cannot be seen through sacrifice (11.53).",
+    "relevance_reason": "The response addresses the question about Krishna’s statements on sacrifice, providing a coherent summary, though it does not cover all relevant verses.",
+    "latency_ms": 15077.79
+  },
+  {
+    "id": "q10",
+    "question": "What does Krishna say about knowledge and wisdom?",
+    "gold_verse": [
+      2,
+      62
+    ],
+    "answer": "Krishna distinguishes three layers of understanding:\n\n1. **Knowledge (jñāna) alone is not enough** – it can be clouded by desire, the ever‑present fire that keeps the mind restless. When the intellect is constantly pursued by craving, wisdom remains hidden. (see 3.39)\n\n2. **Supreme knowledge (parājñāna)** is the highest form of insight, the one that leads sages beyond this world. It is not merely intellectual; it integrates action, discipline and inner clarity. (see 14.1)\n\n3. **Steady wisdom (sthita‑prajña)** is the result of that supreme knowledge. A person whose mind is fixed speaks calmly, moves without agitation, and remains unattached to outcomes. Such steadiness is the true measure of wisdom. (see 2.54)\n\nThus, Krishna urges you to turn knowledge into disciplined action, keep desire in check, and cultivate the inner steadiness that reveals the deeper wisdom beyond mere facts. The path is simple: act with awareness, guard the senses, and let the mind settle.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 3,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Points about knowledge being clouded by desire and supreme knowledge are supported, but claims about steady wisdom being a result of supreme knowledge and Krishna urging disciplined action are not directly stated in the retrieved verses.",
+    "relevance_reason": "The answer directly addresses Krishna's statements on knowledge and wisdom, providing a focused response to the question.",
+    "latency_ms": 14411.99
+  },
+  {
+    "id": "q11",
+    "question": "What does Krishna say about controlling the mind?",
+    "gold_verse": [
+      2,
+      63
+    ],
+    "answer": "Krishna acknowledges that the mind is restless, strong‑willed and as hard to steady as the wind. Yet he assures us that it is not beyond mastery. Through disciplined practice (yoga, regular meditation) and the cultivation of detachment from cravings, the mind gradually yields.\n\nA steady intellect does not cling to outcomes or wander in comparison. Its speech is calm, its posture relaxed, its movements purposeful. When the mind is trained, thoughts settle around a single point of focus—often the divine principle or a higher purpose—allowing clarity to arise.\n\nThe path is incremental: set aside moments each day for quiet concentration, observe thoughts without feeding them, and return gently to the chosen focus. Consistency, not perfection, is the true measure. With each return, the mind becomes a little less turbulent, and inner steadiness grows.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer correctly cites Krishna's statements that the mind is restless and difficult to control, and that it can be mastered through practice and detachment, which are supported by verses 6.34 and 6.35. However, it adds extra advice about daily concentration practices that is not present in the retrieved context.",
+    "relevance_reason": "The response directly addresses the question by explaining Krishna's view on controlling the mind and provides a clear answer.",
+    "latency_ms": 16002.28
+  },
+  {
+    "id": "q12",
+    "question": "How does Krishna describe the person who remains peaceful despite desires entering the mind?",
+    "gold_verse": [
+      2,
+      70
+    ],
+    "answer": "Krishna likens a steady mind to the boundless ocean.  When every desire streams into it—just as rivers flow into the sea—the mind does not swell or wobble.  It remains unmoved, its depth unchanged, and in that stillness true peace arises.  \n\nThus the person who lets desires enter without clinging is neither driven nor disturbed.  He has turned the flood of cravings into quiet water, and the serenity that follows is the hallmark of steady wisdom.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": true,
+    "faithfulness": 5,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer paraphrases verse 2.70, describing desires entering like water into an unmoved ocean and attaining peace, which is directly supported by the retrieved context.",
+    "relevance_reason": "It directly answers how Krishna describes the peaceful person, matching the question.",
+    "latency_ms": 15158.73
+  },
+  {
+    "id": "q13",
+    "question": "What does Krishna say about meditation?",
+    "gold_verse": [
+      3,
+      5
+    ],
+    "answer": "Krishna points to meditation as the steadying of the mind on the Divine.  With the mind fixed on Him and yoga practiced as a refuge, doubt fades and true understanding arises (Bhag. 7.1).  The practice is not a fleeting thought but a disciplined focus that turns the restless mind inward.\n\nHe also links such steady contemplation with the qualities of a fearless, pure heart—self‑control, study, and sincere offering (Bhag. 16.1).  Faith alone is insufficient; diligent effort keeps the mind from wandering and brings the seeker toward the goal of self‑realisation (Bhag. 6.37).\n\nIn short, meditation, for Krishna, is a disciplined, continual turning of the mind toward the Self, using yoga as the method and the Divine as the support.  When this steadiness is cultivated, one perceives the true nature of the Self and the flow of all actions.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 3,
+    "answer_relevance": 4,
+    "faithfulness_reason": "Most statements are supported by verses 7.1 and 16.1, but the claim about faith being insufficient is drawn from Arjuna's question (6.37), not a direct teaching of Krishna.",
+    "relevance_reason": "The answer directly addresses Krishna's teachings on meditation, though it adds some peripheral commentary.",
+    "latency_ms": 16338.03
+  },
+  {
+    "id": "q14",
+    "question": "What happens to a person who fails to control their mind?",
+    "gold_verse": [
+      3,
+      8
+    ],
+    "answer": "When the mind remains untamed, it drifts toward the objects of desire while the body is restrained. In that state the person becomes a “hypocrite” — acting without inner alignment, caught in agitation and confusion. The wandering mind prevents the clarity needed for disciplined action, so even faith or good intentions fall short of true steadiness. Such a person stays bound to the cycle of craving and disappointment, never attaining the inner purity that keeps actions untainted.\n\nThe Gita reminds us that the mind is naturally restless, like wind, yet it can be steadied through continual practice and detachment. By repeatedly returning attention to purposeful work, observing sensations without clinging, and cultivating disciplined effort, the mind gradually yields. The goal is not to suppress thoughts but to train the intellect to remain centered, so actions arise from steadiness rather than impulse. In that balanced state, even while acting, one remains untainted and moves toward lasting peace.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 3,
+    "answer_relevance": 4,
+    "faithfulness_reason": "The answer correctly mentions becoming a hypocrite, which is supported by verse 3.6, but adds claims about being bound to craving and never attaining inner purity that are not directly stated in the retrieved passages.",
+    "relevance_reason": "The response addresses the question by describing the consequences of an uncontrolled mind, though it includes some extra explanatory material.",
+    "latency_ms": 16912.41
+  },
+  {
+    "id": "q15",
+    "question": "What does Krishna say about acting according to one's nature?",
+    "gold_verse": [
+      3,
+      19
+    ],
+    "answer": "Krishna teaches that each person has a sva‑dharma — a duty that fits one’s own nature, skills and station. When you act in harmony with that inner disposition, effort becomes steady rather than forced, and the mind settles.\n\nA mind that strives against its true character creates tension; the result is restless striving and loss of focus. By performing what naturally aligns with you—whether it is work, study, care for family, or service—you honor both the outer task and the inner self. The action itself is the offering; the outcome is not what binds you.\n\nSo ask: What role does my nature call me to fulfill? Then perform it with dedication, without clinging to reward or fear of loss. In that balanced conduct, desire fades, steadiness grows, and clarity emerges. This is the path of steady wisdom.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 1,
+    "answer_relevance": 4,
+    "faithfulness_reason": "The answer discusses Krishna teaching sva‑dharma, but none of the retrieved verses contain such statements; the context only has Arjuna's questions and a verse on renouncing desires.",
+    "relevance_reason": "The response addresses the question about acting according to one's nature, offering a relevant explanation despite lacking supporting citations.",
+    "latency_ms": 11257.91
+  },
+  {
+    "id": "q16",
+    "question": "Why does Krishna say that great people should act as examples for others?",
+    "gold_verse": [
+      3,
+      21
+    ],
+    "answer": "Krishna points to the role of great souls as living guides because their actions shape the world’s moral climate. When a person like Janaka performs his duty without attachment, he demonstrates that duty itself can be a source of steadiness and protection for society. Observing such conduct lets others discern right from wrong without needing constant instruction.\n\nIf the exemplary mind sees the harm in selfish deeds—such as the ruin of families—it naturally refrains and thus sets a standard. By embodying disciplined action, a great person becomes a beacon; others are drawn to the same path, reducing the spread of ignorance and suffering.\n\nTherefore, the call is not for fame but for responsibility: a steady, selfless life offers the clearest instruction to those who look for it.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 2,
+    "answer_relevance": 4,
+    "faithfulness_reason": "Only the part about Janaka’s example is loosely supported by verse 3.20; the rest of the explanation about great people being beacons and reducing ignorance is not found in the retrieved context.",
+    "relevance_reason": "The answer addresses the question about why Krishna wants great people to act as examples, but it adds unsupported elaboration.",
+    "latency_ms": 14620.54
+  },
+  {
+    "id": "q17",
+    "question": "What does Krishna say about doing one's duty according to one's nature?",
+    "gold_verse": [
+      3,
+      30
+    ],
+    "answer": "Krishna teaches that the most fitting path is the duty that arises naturally from who you are.  \nWhen you act in accord with your own nature—whether the work seems flawless or flawed—you avoid the larger stain of trying to perform another’s role perfectly. The effort itself, rooted in your inner disposition, is what keeps the mind steady and the heart pure.\n\nEven an imperfect performance of your own duty is preferable to a flawless execution of someone else’s. Abandoning your nature‑born role, because it appears faulty, only adds the smoke that clouds every undertaking. By dedicating that work to the source of all being, you move toward inner steadiness and fulfillment.\n\nSo, focus on the actions that belong to you, perform them with sincerity, and let the outcome be secondary. This alignment steadies the mind, reduces suffering, and brings a quiet sense of purpose.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Most statements reflect verses 18.47, 18.48, and 18.46, but some claims about mind steadiness and reduced suffering are not explicitly in the retrieved context.",
+    "relevance_reason": "The answer directly addresses Krishna's teaching on performing one's own nature‑born duty.",
+    "latency_ms": 11153.77
+  },
+  {
+    "id": "q18",
+    "question": "What does Krishna say about the origin of action?",
+    "gold_verse": [
+      4,
+      7
+    ],
+    "answer": "Krishna describes action as the power through which the world comes into being.  \nHe explains that the immutable, imperishable Self (Brahman) expresses itself as the “emanation” that creates and sustains all beings. This emanation, called action, is the offering that brings the origin of existence into the material realm.\n\nIn this view, action is not merely human effort; it is the fundamental expression of the Supreme’s nature, the force that initiates and maintains the cosmos. Recognizing this helps us see our duties as part of a larger, purposeful flow rather than isolated tasks.\n\nWhen we act with awareness of this source, we align personal effort with the underlying order, allowing steadiness and clarity to arise. The focus then shifts from questioning why we act to understanding how our actions fit within the timeless rhythm of existence.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer correctly reflects the retrieved verses that describe action as the offering/emanation that creates and sustains existence, but adds extra interpretive commentary not present in the context.",
+    "relevance_reason": "The response directly addresses the question about Krishna's statement on the origin of action.",
+    "latency_ms": 11290.01
+  },
+  {
+    "id": "q19",
+    "question": "For what purpose does Krishna say that He appears age after age?",
+    "gold_verse": [
+      4,
+      8
+    ],
+    "answer": "Krishna says He incarnates from age to age to *protect the good, remove the wicked, and uphold dharma*.  \nWhen the balance of righteousness wanes, a divine presence arises to guide those who seek truth and to curb the forces that disturb harmony.  \n\nThe purpose is not a display of power but a steadying of the world’s moral core, allowing disciplined action to flourish without the sway of unchecked desire or injustice. By recognizing this role, we focus on our own duty—acting with integrity—knowing the larger order is being upheld.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": true,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Core claim (protect the good, remove the wicked, uphold dharma) matches the retrieved verse; minor interpretive elaboration is not in the context.",
+    "relevance_reason": "Directly answers the question about Krishna's purpose for appearing age after age.",
+    "latency_ms": 15256.9
+  },
+  {
+    "id": "q20",
+    "question": "What does Krishna say about knowledge being superior to action?",
+    "gold_verse": [
+      4,
+      34
+    ],
+    "answer": "Krishna acknowledges that knowledge has a lofty place, but he does not let it stand apart from action.  \n\nWhen Arjuna asks whether wisdom outweighs deeds, Krishna points out that true wisdom naturally leads to right action. A yogi—one whose mind is steady—transcends mere scholarship, austerity, and even ordinary work. The highest state is not the accumulation of facts, but the inner steadiness that lets a person act without attachment to results.\n\nThus, knowledge is superior **only** insofar as it purifies intention and frees the mind. Once that clarity arises, the appropriate course is to perform one’s duties, offering the results to the whole, not clinging to them. The surrender of fruit‑attachment follows meditation, and peace follows that renunciation.\n\nIn short, Krishna teaches that knowledge and action are not rivals; knowledge guides action, and disciplined action refines knowledge. The goal is a balanced mind that works wisely and remains untouched by outcome.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 3,
+    "answer_relevance": 4,
+    "faithfulness_reason": "The answer mixes supported points (knowledge superior to practice, yogi surpassing knowledge and action) with unsupported interpretations about knowledge only purifying intention and Krishna’s specific guidance, which are not in the retrieved verses.",
+    "relevance_reason": "The response addresses the question about Krishna’s view on knowledge versus action, but adds extra commentary not directly asked for.",
+    "latency_ms": 15263.78
+  },
+  {
+    "id": "q21",
+    "question": "What does Krishna say about surrendering actions to Him?",
+    "gold_verse": [
+      4,
+      38
+    ],
+    "answer": "Krishna teaches that the mind, not the body, should offer every deed to the Divine.  \nWhen you act, see the action itself as a service, and let the intention rest in the larger purpose you hold. This does not mean abandoning effort; rather, it means performing the work without clinging to the result, keeping your thoughts gently aligned with the higher aim.\n\nA steady mind observes the task, does it well, and then releases attachment. By anchoring your intellect on that higher focus, you free yourself from anxiety about success or failure. The result becomes a natural out‑come of disciplined effort, not a source of turmoil.\n\nSo, in daily life, choose your actions, do them with care, and afterward remind yourself that the ultimate direction belongs to the larger purpose you uphold. This simple practice steadies the mind and transforms work into a quiet form of devotion.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 2,
+    "answer_relevance": 3,
+    "faithfulness_reason": "The answer includes several ideas (e.g., not abandoning effort, avoiding attachment to results) that are not present in the retrieved verses, so many claims are unsupported.",
+    "relevance_reason": "The response addresses the general theme of surrendering actions, but adds unrelated advice and does not directly cite Krishna's statement, making it only a partial answer.",
+    "latency_ms": 12875.46
+  },
+  {
+    "id": "q22",
+    "question": "What does Krishna say about renunciation?",
+    "gold_verse": [
+      5,
+      10
+    ],
+    "answer": "Krishna describes renunciation not as abandoning work, but as letting go of the desire for its fruits.  \n\n- **Renunciation needs discipline** – without the steadiness that yoga cultivates, a pure surrender of results is difficult (5.6). The mind, trained through focused practice, can see the self beyond attachment.  \n\n- **Both paths lead outward** – giving up actions and performing right action each bring liberation, yet the active path of karma‑yoga is held higher because it trains the mind while it works (5.2).  \n\n- **Renunciation and right action are the same** – what people call “sannyasa” is, in truth, the yoga of acting without selfish motive (6.2). One who clings to outcomes cannot be a true yogi, however disciplined the outward conduct may appear.  \n\nThus, Krishna’s teaching is: stay engaged, perform your duties, but remain unattached to the results. That inner letting‑go is the essence of renunciation. It steadies the mind and points toward the ultimate peace.",
+    "citations": [
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "grounded_citations": [
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 5,
+    "answer_relevance": 5,
+    "faithfulness_reason": "All claims in the answer are directly supported by the cited verses (5.6, 5.2, 6.2) and accurately reflect Krishna's statements about renunciation.",
+    "relevance_reason": "The answer directly addresses the question by summarizing Krishna's teachings on renunciation.",
+    "latency_ms": 15285.47
+  },
+  {
+    "id": "q23",
+    "question": "What does Krishna advise a person to do when the mind needs to be lifted or controlled?",
+    "gold_verse": [
+      6,
+      5
+    ],
+    "answer": "Krishna reminds us that a restless mind is as hard to tame as the wind, yet it can be steadied through steady effort. Begin by setting aside a regular, quiet space for simple, focused breathing. Let the breath become the anchor; when thoughts drift, gently return the attention without judgment. Pair this with disciplined action in daily life—perform duties honestly, without clinging to results. Small, consistent practice sharpens the mind more than occasional long sessions. Cultivate faith in the process, but let faith be active, not a substitute for effort. Over time the mind settles, desire fades, and clarity emerges, allowing you to act from steadiness rather than agitation.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 2,
+    "answer_relevance": 3,
+    "faithfulness_reason": "Only the opening sentence about the mind being like the wind is supported; the rest (breathing practice, quiet space, disciplined action) is not found in the retrieved verses.",
+    "relevance_reason": "The answer attempts to address how to control the mind, but it adds advice not present in the source and does not directly convey Krishna's specific guidance from the verses.",
+    "latency_ms": 12480.82
+  },
+  {
+    "id": "q24",
+    "question": "What does Krishna say about seeing the same spiritual reality in all beings?",
+    "gold_verse": [
+      6,
+      6
+    ],
+    "answer": "Krishna teaches that when the mind is steadied in yoga, it no longer clings to separate identities.  \nSuch a mind perceives the same inner Self dwelling in every creature, and likewise sees every creature reflected in its own Self.  \n\nThis vision removes partiality: you treat all beings with the same impartial regard, not because of duty alone but because you recognize the underlying unity.  \n\nThe practice is not a mystical sight but the result of disciplined attention—regular self‑inquiry, steady work, and letting desire fade. As the mind settles, the illusion of separation dissolves, and the reality that binds all life becomes clear.  \n\nWith that clarity, action flows naturally: you serve without craving reward, because you see the same essence in those you help and in yourself. This steadiness is the true peace Krishna points to.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Core claim that a yogi sees the Self in all beings matches the retrieved verses, but the answer adds extra details about practice and self‑inquiry not present in the context.",
+    "relevance_reason": "The answer directly addresses Krishna's teaching about perceiving the same spiritual reality in all beings.",
+    "latency_ms": 9128.45
+  },
+  {
+    "id": "q25",
+    "question": "What does Krishna say about devotion?",
+    "gold_verse": [
+      6,
+      26
+    ],
+    "answer": "Krishna presents devotion (bhakti) as the quiet anchor that steadies the mind. When one sees the Self as one with the Eternal, grief and desire fall away, and the heart naturally turns toward the Divine without clinging (see 18.54). This steady, equal‑minded love is not a feeling that fluctuates with circumstances; it is a clear, purposeful focus that remains calm amid success or loss.\n\nTo nurture that devotion, cultivate fearlessness, purity of mind, and disciplined study—qualities listed in 16.1. They are the practical steps that shape the inner field where devotion can grow. Regular meditation on the Self, honest self‑control, and sincere service create the fertile ground for a steady heart.\n\nBegin each day with a simple intention: act as if you are offering every thought and action to the larger reality, without seeking reward. When thoughts wander, gently bring them back to that intention. Over time the mind becomes less a restless passenger and more a steady companion, allowing devotion to settle naturally.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 2,
+    "answer_relevance": 4,
+    "faithfulness_reason": "Only the reference to 18.54 is directly supported; other claims (e.g., devotion as a \"quiet anchor\" and linking 16.1 qualities to nurturing devotion) are not stated in the retrieved verses.",
+    "relevance_reason": "The answer addresses Krishna's view on devotion, but adds extra advice not asked for, making it mostly relevant with some unnecessary material.",
+    "latency_ms": 15464.44
+  },
+  {
+    "id": "q26",
+    "question": "What does Krishna say about the person who is devoted to Him?",
+    "gold_verse": [
+      6,
+      35
+    ],
+    "answer": "Krishna speaks of the devotee as one whose mind rests untouched by praise or blame.  \nSuch a person moves silently, accepts whatever circumstance arises, and holds no attachment to any particular outcome.  \n\nHis steadiness comes from seeing the Self as the only source of fulfillment, discarding inner cravings. Because his heart is fixed on the divine, his thoughts do not wander, and his actions arise from pure dedication rather than desire.  \n\nFor Krishna, this steady‑minded, contented devotee is especially dear—an embodiment of the calm that the Gita calls true wisdom.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 3,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer correctly mentions devotion, indifference to praise/blame, silence, contentment, and being dear to Krishna, which are in the context, but adds unsupported claims about seeing the Self as the sole source of fulfillment and discarding inner cravings that are not present in the retrieved verses.",
+    "relevance_reason": "The response directly addresses Krishna's statement about a devoted person, describing the qualities Krishna praises, thus fully answering the question.",
+    "latency_ms": 16014.94
+  },
+  {
+    "id": "q27",
+    "question": "What does Krishna promise to devotees who constantly think of Him and worship Him with devotion?",
+    "gold_verse": [
+      9,
+      22
+    ],
+    "answer": "Krishna assures that a mind fixed on Him, sustained by sincere devotion, inevitably reaches Him.  \nWhen a devotee constantly thinks of the Divine, speaks of the supreme mystery to fellow seekers, and offers worship without doubt, that devotion is described as the highest. Such a heart “shall undoubtedly come to Me” (18.68).  \n\nThe promise is not a vague hope but a certain result: the devotee’s path ends in union with the Divine, beyond any limited reward that other forms of worship bring (7.23, 9.25). Even those who worship other powers, if their faith is sincere, are ultimately directed toward Him, though the proper method is devotion to Him alone (9.23).  \n\nThus, steadfast, doubt‑free devotion guarantees arrival at the source, the ultimate peace that arises from inner steadiness. The focus is on the action of devotion; the outcome—union with Krishna—is certain.",
+    "citations": [
+      [
+        18,
+        68
+      ],
+      [
+        9,
+        23
+      ]
+    ],
+    "grounded_citations": [
+      [
+        18,
+        68
+      ],
+      [
+        9,
+        23
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Most statements are directly supported by verses (18.68, 7.23, 9.25, 9.23), but the phrasing about “union with the Divine” and “ultimate peace” adds interpretation not explicit in the retrieved text.",
+    "relevance_reason": "The answer directly addresses the question about Krishna’s promise to devoted, constantly thinking worshippers.",
+    "latency_ms": 14283.31
+  },
+  {
+    "id": "q28",
+    "question": "What does Krishna say about different forms of worship?",
+    "gold_verse": [
+      9,
+      26
+    ],
+    "answer": "Krishna affirms that sincere faith is the foundation of worship.  \nWhen a devotee chooses any form—whether a personal image, a formless idea, or a ritual—He steadies that devotion (BG 7.21). The divine presence aligns with the devotee’s chosen vision, sealing the faith rather than demanding a single mode.\n\nAt the same time, He acknowledges the breadth of worship practiced in the world. Some worship the One‑faced, all‑encompassing reality; others honor the many manifestations that appear in daily life (BG 9.15). Both paths are respected, because the heart’s attachment, not the external form, determines the strength of the practice.\n\nThus, the teaching is simple: pick the form that awakens genuine devotion, pursue it with disciplined focus, and the divine will support that steady faith. The choice of form does not limit the depth of the relationship; it only provides a vessel for the mind to settle.",
+    "citations": [
+      [
+        7,
+        21
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "grounded_citations": [
+      [
+        7,
+        21
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 5,
+    "answer_relevance": 5,
+    "faithfulness_reason": "All statements about Krishna supporting any form of worship with faith (7.21) and acknowledging worship of the One and many (9.15) are directly supported by the retrieved verses.",
+    "relevance_reason": "The answer directly addresses the question by explaining Krishna's teaching on various forms of worship.",
+    "latency_ms": 14436.65
+  },
+  {
+    "id": "q29",
+    "question": "What does Krishna say about surrendering everything to Him?",
+    "gold_verse": [
+      10,
+      20
+    ],
+    "answer": "Krishna teaches that true surrender is not the abandonment of effort, but the offering of every act and its result to the Divine will. When the mind lets go of personal claim over outcomes, actions become steady and free of anxiety.  \n\nHe says: give up all prescribed duties only if they bind you, and take refuge in Him alone. That refuge means performing your responsibility—whether in work, relationships, or inner practice—while mentally assigning the fruit to a higher purpose.  \n\nIn practice, this looks like:  \n\n* Begin each task with the intention “I do this, and I entrust its result.”  \n* When success or failure arises, notice the feeling but do not cling to it; let it pass as a transient wave.  \n* Keep a simple daily pause—breath, a brief affirmation of trust—to remind yourself that you are an instrument, not the master of outcomes.  \n\nWith this steady mindset, the mind stops wrestling with the future and rests in present action, finding calm even amid uncertainty. The result is a mind that works without being owned by its rewards.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 1,
+    "answer_relevance": 4,
+    "faithfulness_reason": "The answer makes claims about Krishna's teaching on surrender that are not present in any of the retrieved verses; the context only contains verses about Arjuna's sorrow and chariot placement, not about surrender.",
+    "relevance_reason": "The answer addresses the question about Krishna's view on surrender, providing a relevant explanation, though it adds extra advice not asked for.",
+    "latency_ms": 11470.97
+  },
+  {
+    "id": "q30",
+    "question": "What does Krishna say about the qualities of a wise person?",
+    "gold_verse": [
+      11,
+      32
+    ],
+    "answer": "A wise person, as described in the Gita, is one whose mind remains steady amid the flux of life.  \nHe speaks with calm purpose, sits without agitation, and moves without haste—each action rooted in a clear, focused intellect (2.54).  \n\nSuch a person treats pleasure and pain alike, neither swayed by gain nor loss, because the inner self is not bound to external conditions (2.15).  \n\nHe understands the soul’s passage through bodies and does not cling to any one form, allowing him to act without delusion or fear of death (2.13).  \n\nFaith alone is insufficient; disciplined effort keeps the mind from wandering, guiding the practitioner toward true Yoga and its result (6.37).  \n\nWhen this steady wisdom is coupled with the supreme knowledge that the sages have realized, it leads to the highest perfection beyond this world (14.1).  \n\nIn short, a wise individual cultivates an unmoved intellect, balanced conduct, disciplined practice, and insight into the soul’s nature. These qualities together form the foundation of lasting inner steadiness.",
+    "citations": [
+      [
+        2,
+        54
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        6,
+        37
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    "grounded_citations": [
+      [
+        2,
+        54
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        6,
+        37
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 2,
+    "answer_relevance": 4,
+    "faithfulness_reason": "Many statements are not directly supported by the retrieved verses; the answer attributes descriptions and teachings to Krishna that are actually Arjuna's questions or inferred connections not present in the context.",
+    "relevance_reason": "The answer addresses the question about the qualities of a wise person, but includes extra material not strictly required, making it mostly relevant with some peripheral content.",
+    "latency_ms": 16370.4
+  },
+  {
+    "id": "q31",
+    "question": "How does Krishna describe the qualities of a devotee who is dear to Him?",
+    "gold_verse": [
+      12,
+      13
+    ],
+    "answer": "Krishna says a beloved devotee is one whose mind rests untouched by pleasure or pain. Such a person does not cling to success nor recoil from failure; desire, grief, joy and hate have all been set aside.  \n\nAt the same time, this steadiness is paired with inner discipline: contentment, continual meditation, self‑control, and firm resolve. The intellect and heart are directed toward the divine, not toward personal gain. When action is performed without longing for results and the heart remains devoted, the mind becomes pure, impartial and untroubled—qualities that draw Krishna’s affection.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 5,
+    "answer_relevance": 5,
+    "faithfulness_reason": "All described qualities (absence of joy/hate/grief/desire, contentment, meditation, self‑control, firm conviction, devotion, purity, impartiality) are directly stated in the retrieved verses.",
+    "relevance_reason": "The answer directly lists Krishna's description of the devotee dear to Him, fully addressing the question.",
+    "latency_ms": 15003.12
+  },
+  {
+    "id": "q32",
+    "question": "What kind of person does Krishna say is not agitated by others and does not agitate others?",
+    "gold_verse": [
+      12,
+      15
+    ],
+    "answer": "Krishna describes a person whose mind stands still amid the world’s currents.  \nSuch a one is **unshaken by external events**—the world cannot frighten, anger, or disturb him.  \nAt the same time, **he does not stir the world**; his actions are free from restless joy, impatience, fear or anxiety that might ripple outward.  \n\nIn short, the beloved is a steady soul who neither reacts with agitation nor provokes it in others.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": true,
+    "faithfulness": 5,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer restates the description from Bhagavad Gita 12.15 about a person the world does not agitate and who does not agitate the world, matching the retrieved translations.",
+    "relevance_reason": "It directly answers the question by describing the kind of person Krishna refers to.",
+    "latency_ms": 15199.04
+  },
+  {
+    "id": "q33",
+    "question": "What does Krishna say about the three modes of material nature?",
+    "gold_verse": [
+      13,
+      8
+    ],
+    "answer": "Krishna explains that material existence is pervaded by three modes—**sattva** (purity, illumination), **rajas** (activity, desire), and **tamas** (darkness, inertia).  \n\nEach mode colours every thought, feeling and action. When sattva predominates, the mind is clear, purpose‑driven and inclined toward harmony. Rajas fuels ambition, restlessness and attachment to results. Tamas brings laziness, confusion and delusion.  \n\nBecause the soul dwells in the body, these modes bind it to the cycle of birth and death. They are not separate forces; they arise from the same material nature and shift as we act and think. Recognizing which mode is dominant in a moment lets us choose steadier conduct—cultivating sattva through disciplined action, moderation and reflection, while restraining the excesses of rajas and tamas.  \n\nIn short, the three modes are the underlying temperament of all experience; awareness of them is the first step toward inner steadiness.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 2,
+    "answer_relevance": 4,
+    "faithfulness_reason": "The answer adds detailed descriptions of each mode and their effects that are not present in the retrieved verses; the context only mentions the threefold faith, not the full characterization of the modes.",
+    "relevance_reason": "The response addresses the question about the three modes and explains them, though it includes some extra material not asked for.",
+    "latency_ms": 11331.44
+  },
+  {
+    "id": "q34",
+    "question": "What does Krishna say about sattva, rajas and tamas?",
+    "gold_verse": [
+      14,
+      5
+    ],
+    "answer": "Krishna describes the three gunas as the basic qualities that colour every thought, deed and belief.\n\n**Sattva** is the mode of purity and light. Actions rooted in it bear clean, beneficial results; the mind feels calm and drawn toward genuine happiness. When sattva predominates, it overcomes the other two qualities.\n\n**Rajas** is the mode of passion and restless activity. It pushes us toward constant doing and attachment to outcomes. Its fruit is pain, because desire creates agitation and dissatisfaction. Rajas can dominate only when it suppresses both sattva and tamas.\n\n**Tamas** is the mode of darkness and inertia. It clouds knowledge, leading to heedlessness and ignorance. Its result is a state of confusion rather than growth. Tamas prevails when it overpowers the other two.\n\nKrishna also notes that faith and ritual can be colored by any guna: a sattvic faith yields purity, a rajasic one fuels ambition, and a tamasic one breeds delusion. Recognizing which guna is driving a situation lets us choose disciplined action that supports sattva, while keeping rajas and tamas in check. This steady alignment brings clearer purpose and steadier peace.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": true,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer correctly reflects verses on the fruits of each guna and their predominance, but adds an unsupported claim about the specific results of sattvic, rajasic, and tamasic faith that is not present in the retrieved context.",
+    "relevance_reason": "It directly answers the question by summarizing Krishna's statements about sattva, rajas, and tamas.",
+    "latency_ms": 13155.34
+  },
+  {
+    "id": "q35",
+    "question": "What does Krishna say about the qualities of a person with divine nature?",
+    "gold_verse": [
+      14,
+      26
+    ],
+    "answer": "Krishna describes the divine nature through the qualities that set a person on the path of liberation.  \n\nA being endowed with godly traits—fearlessness, self‑control, humility, steadfastness, and a mind that does not cling to results—is said to belong to the divine destiny (Bhagavad Gita 16.5). Such qualities keep the mind steady, free from the turbulence of craving and aversion.  \n\nWhen these traits are fully present, the person becomes “great‑souled,” able to focus single‑mindedly on the immutable source of all beings and offer worship without distraction (Bhagavad Gita 9.13).  \n\nThus, the hallmark of divine nature is a disciplined inner attitude: action performed without attachment, clarity of purpose, and an unshakable calm that naturally leads toward emancipation.",
+    "citations": [
+      [
+        16,
+        5
+      ],
+      [
+        9,
+        13
+      ]
+    ],
+    "grounded_citations": [
+      [
+        16,
+        5
+      ],
+      [
+        9,
+        13
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 2,
+    "answer_relevance": 4,
+    "faithfulness_reason": "The answer adds specific qualities (fearlessness, self‑control, humility, steadfastness, non‑attachment) that are not present in the retrieved verses; only the general idea of divine destiny and great‑souled worship is supported.",
+    "relevance_reason": "The response addresses the question by listing qualities of a divine person and linking them to the cited verses, though some details are unsupported.",
+    "latency_ms": 11043.96
+  },
+  {
+    "id": "q36",
+    "question": "What does Krishna say about faith?",
+    "gold_verse": [
+      15,
+      7
+    ],
+    "answer": "Krishna describes faith (śraddhā) as arising from the nature of the seeker. It can be rooted in sattva (pure, steady), rajas (passionate, restless), or tamas (ignorant, dull) (17.2). When faith is sattvic, it aligns the mind with disciplined action and steadiness; when it leans toward rajas or tamas, it fuels attachment or inertia, keeping the mind scattered.\n\nFaith alone is insufficient. Even a person with strong belief can miss the goal if effort wanes and the mind drifts from practice (6.37). True progress comes from pairing faith with diligent, mindful work.\n\nThe highest expression of faith, according to Krishna, is unwavering devotion that fixes the mind on the divine while acting without clinging to results (12.2). Such devotion steadies the heart, transforms effort into purpose, and moves the seeker beyond the limits of mere belief.",
+    "citations": [
+      [
+        17,
+        2
+      ],
+      [
+        6,
+        37
+      ],
+      [
+        12,
+        2
+      ]
+    ],
+    "grounded_citations": [
+      [
+        17,
+        2
+      ],
+      [
+        6,
+        37
+      ],
+      [
+        12,
+        2
+      ]
+    ],
+    "citation_grounding": 1.0,
+    "gold_verse_retrieved": false,
+    "faithfulness": 3,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer correctly cites Krishna’s statements on the threefold nature of faith (17.2) and the supreme faith of devoted yogis (12.2), but adds unsupported claims such as “faith alone is insufficient” and elaborations about effort and devotion that are not present in the retrieved context.",
+    "relevance_reason": "The response directly addresses the question by summarizing Krishna’s teachings on faith, using the relevant verses, and stays focused on the topic.",
+    "latency_ms": 12224.67
+  },
+  {
+    "id": "q37",
+    "question": "What does Krishna say about the different types of faith?",
+    "gold_verse": [
+      16,
+      21
+    ],
+    "answer": "Krishna explains that faith is not uniform; it mirrors the inner disposition of each person.  \n\nThree kinds arise from one’s nature:\n\n* **Sattvic faith** – rooted in purity and clarity. It aligns with the teachings of the scriptures and seeks truth for its own sake.  \n* **Rajasic faith** – driven by desire and activity. It pursues results, often attached to outcomes and personal gain.  \n* **Tamasic faith** – born of darkness and inertia. It acts without discernment, ignoring the guidance of the dharma.\n\nBecause the mind follows its dominant quality, a person becomes what his faith is. When you notice the flavor of your belief—whether it steadies you, pulls you toward restless striving, or leaves you muddled—you can choose to cultivate steadier, sattvic intent. Discipline the mind, act without clinging to results, and let faith become a quiet anchor rather than a source of agitation. This alignment brings the inner steadiness Krishna points to throughout the Gita.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 3,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer correctly states the threefold classification of faith (sattvic, rajasic, tamasic) which is supported by the context, but adds detailed characterizations of each type that are not present in the retrieved verses.",
+    "relevance_reason": "The response directly addresses the question about what Krishna says regarding the different types of faith.",
+    "latency_ms": 12771.12
+  },
+  {
+    "id": "q38",
+    "question": "What does Krishna say about the three types of happiness?",
+    "gold_verse": [
+      17,
+      3
+    ],
+    "answer": "Krishna describes three kinds of pleasure:\n\n1. **Sensory joy** – the fleeting delight that comes from sights, sounds, tastes, etc. It rises and falls with each experience.  \n2. **Material joy** – pleasure derived from wealth, status or achievements. It lasts longer than sensory delight, yet it is still attached to external objects.  \n3. **Spiritual joy** – the steady happiness that grows through disciplined practice and self‑knowledge. Because it is rooted in the inner self, it gradually removes sorrow and remains unshaken by circumstance.\n\nOnly the third kind, cultivated by steady effort, leads to lasting peace. The first two are useful as stepping stones, but they should not become the goal. Focus on the inner, disciplined path, and the mind will settle into lasting contentment.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": null,
+    "answer_relevance": null,
+    "faithfulness_reason": "",
+    "relevance_reason": "",
+    "latency_ms": 11257.38
+  },
+  {
+    "id": "q39",
+    "question": "What does Krishna say about one's prescribed duty?",
+    "gold_verse": [
+      18,
+      46
+    ],
+    "answer": "Krishna teaches that the duty aligned with your own nature—your *svadharma*—is the path that steadies the mind.  \n\nEven if performed imperfectly, it is preferable to a flawless task that belongs to another. Acting in accord with your inner disposition avoids moral stain and brings you nearer to the source that pervades all beings.  \n\nWhen you offer such duty as an act of devotion, the work itself becomes a means of progress, not a source of fear. The mind stays calm because it is not chasing another’s expectations, but fulfilling the role it is uniquely suited to play.  \n\nThus, focus on the responsibilities that arise from who you are, perform them sincerely, and let the results unfold without attachment. This disciplined alignment is what Krishna calls the steady wisdom of a steady mind.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": true,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "The answer accurately reflects the verses about one's own duty being superior and avoiding sin, and links duty to devotion, but adds minor interpretive statements not explicitly in the retrieved text.",
+    "relevance_reason": "The response directly answers the question about Krishna's teaching on prescribed duty, summarizing the key points from the verses.",
+    "latency_ms": 16395.26
+  },
+  {
+    "id": "q40",
+    "question": "What does Krishna say about taking refuge in Him?",
+    "gold_verse": [
+      18,
+      66
+    ],
+    "answer": "Krishna explains that when the mind makes Him its sole shelter—whole‑heartedly, in thought and deed—His grace follows.  With that refuge one attains steady peace and the unchanging, eternal state beyond birth and death (see 18.62, 18.56).  \n\nThe promise is not a magical guarantee; it is the result of disciplined action performed as an offering to the Divine.  When every work is done with that inner surrender, the mind quiets, attachment loosens, and the soul rests in its true nature.  \n\nThus, taking refuge means:  \n\n* fixing the mind on the divine source,  \n* aligning all actions with that focus, and  \n* trusting that the resulting grace brings lasting steadiness and the ultimate abode.  \n\nIn practice, keep your attention on the purpose behind each act, and let that be your refuge.  The calm that follows is the sign of the promised peace.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 4,
+    "answer_relevance": 5,
+    "faithfulness_reason": "Most statements (refuge leads to grace, peace, eternal abode; mind fixed on Him; performing actions while taking refuge) are directly supported by verses 7.1, 18.56, 18.62, but the explanation that the promise is “not a magical guarantee” and the emphasis on “offering to the Divine” are interpretive and not explicitly in the retrieved text.",
+    "relevance_reason": "The answer directly addresses Krishna’s teaching on taking refuge in Him, summarizing the key points asked by the user.",
+    "latency_ms": 10219.59
+  },
+  {
+    "id": "q41",
+    "question": "What does Krishna say about surrender and attaining Him?",
+    "gold_verse": [
+      18,
+      78
+    ],
+    "answer": "Krishna teaches that true surrender is not a passive giving‑up but a steady turning of the mind toward the Divine while remaining engaged in one’s duty.  When the heart lets go of selfish desire and fixes its intention on the higher purpose, the sense of separateness fades and the seeker begins to experience the presence that underlies all action.\n\nIn the battlefield of life, Arjuna’s confusion mirrors our own doubts.  Krishna’s reply—calm, even smiling—shows that sorrow arises from attachment to outcome, not from the act itself.  By performing work with a mind that is steady, faithful, and unattached, we create the inner space for surrender to become genuine.\n\nSurrender, therefore, means:\n\n* Accepting the call of one’s responsibility without clinging to results.  \n* Keeping the mind disciplined, as the Gita warns that faith alone without effort leads the mind astray.  \n* Offering every action, thought, and result to the Divine, which gradually dissolves the ego’s grip.\n\nWhen the mind rests in this balanced offering, the seeker “attains Him” not by forceful seeking, but by the natural unfolding of a heart that has let go of its own will and aligned with the larger rhythm of existence.",
+    "citations": [],
+    "grounded_citations": [],
+    "citation_grounding": null,
+    "gold_verse_retrieved": false,
+    "faithfulness": 1,
+    "answer_relevance": 3,
+    "faithfulness_reason": "The answer makes claims about Krishna's teaching on surrender that are not present in any of the retrieved verses; no supporting evidence is found in the context.",
+    "relevance_reason": "The response addresses the topic of surrender and attaining Him, but does so without referencing the provided passages, so it only partially fulfills the question.",
+    "latency_ms": 11363.28
+  }
+]
