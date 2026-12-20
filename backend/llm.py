@@ -1,14 +1,15 @@
-from openai import OpenAI # type: ignore
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+from openai import OpenAI
 from prompts import SYSTEM_PROMPT
 
-from dotenv import load_dotenv # type: ignore
-import os
-
-load_dotenv()
+# Load .env from the project root (parent of backend/)
+load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent / ".env")
 
 client = OpenAI(
-    base_url="https://api.groq.com/openai/v1",
-    api_key=os.getenv("GROQ_API_KEY")
+    base_url="http://localhost:11434/v1",
+    api_key="ollama",  # Ollama doesn't require a real key, but OpenAI client needs one
 )
 
 
@@ -26,7 +27,7 @@ def generate_response(query, context):
     """
 
     response = client.chat.completions.create(
-        model="openai/gpt-oss-120b",
+        model="qwen3:4b",
         messages=[
             {
                 "role": "user",

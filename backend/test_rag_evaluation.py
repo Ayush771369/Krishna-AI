@@ -9,7 +9,7 @@ Retrieval (retriever only, no LLM needed):
   - MRR        : how highly did the first relevant result rank?
   - nDCG@K     : how good is the overall ranking?
 
-Generation (LLM-as-judge, needs GROQ_API_KEY):
+Generation (LLM-as-judge, needs GOOGLE_STUDIO_API_KEY):
   - Faithfulness     : is the answer supported by retrieved evidence?
   - Answer correctness: does it answer the question correctly?
   - Citation accuracy: do citations actually support the claims?
@@ -40,7 +40,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 try:
-    from rag import retrieve_verses  # type: ignore
+    from rag import retrieve_verses, retrieve_verses_hybrid  # type: ignore
 except Exception as exc:  # pragma: no cover - import guard
     print(f"WARNING: could not import retrieve_verses from rag: {exc}")
     retrieve_verses = None  # type: ignore
@@ -111,9 +111,9 @@ def _percentile(values: list[float], p: float) -> float:
 # ---------------------------------------------------------------------------
 
 
-def run_retrieval_metrics(questions: list[dict[str, Any]]) -> dict[str, Any]:
-    if retrieve_verses is None:
-        return {"error": "retrieve_verses not importable"}
+def run_retrieval_metrics(retrieve_fn, questions: list[dict[str, Any]]) -> dict[str, Any]:
+    if retrieve_fn is None:
+        return {"error": "retrieve function not importable"}
 
     ks = [1, 3, 5, 10]
     recall_counts = {k: 0 for k in ks}
@@ -129,7 +129,7 @@ def run_retrieval_metrics(questions: list[dict[str, Any]]) -> dict[str, Any]:
 
         start = time.perf_counter()
         try:
-            context, metadata = retrieve_verses(query, n_results=10)
+            context, metadata = retrieve_fn(query, n_results=10)
             elapsed_ms = (time.perf_counter() - start) * 1000
         except Exception as exc:  # pragma: no cover - runtime guard
             failures += 1
@@ -183,7 +183,7 @@ def run_retrieval_metrics(questions: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _build_judge_client():
-    api_key = os.getenv("GROQ_API_KEY")
+    api_key = os.getenv("GOOGLE_STUDIO_API_KEY")
     if not api_key:
         return None
     try:
@@ -259,7 +259,7 @@ def run_generation_metrics(
 
         start = time.perf_counter()
         try:
-            context, metadata = retrieve_verses(query, n_results=3)
+            context, metadata = retrieve_verses_hybrid(query, n_results=3)
             answer = generate_response(query, context)
             latency_ms = (time.perf_counter() - start) * 1000
         except Exception as exc:  # pragma: no cover - runtime guard
@@ -392,9 +392,9 @@ def main() -> None:
 
     # ---- Retrieval ----
     print("-" * 60)
-    print("RETRIEVAL METRICS (Chroma dense search, n_results=3 default)")
+    print("RETRIEVAL METRICS (Hybrid: Dense + BM25 + RRF)")
     print("-" * 60)
-    retrieval = run_retrieval_metrics(questions)
+    retrieval = run_retrieval_metrics(retrieve_verses_hybrid, questions)
 
     if "error" in retrieval:
         print(f"  {retrieval['error']}")
@@ -421,13 +421,13 @@ def main() -> None:
     # ---- Generation ----
     print()
     print("-" * 60)
-    print("GENERATION METRICS (LLM-as-judge via Groq)")
+    print("GENERATION METRICS (LLM-as-judge via Google Studio)")
     print("-" * 60)
     generation = run_generation_metrics(questions, limit=None)
 
     if generation.get("skipped"):
         print(f"  SKIPPED: {generation['reason']}")
-        print("  (Set GROQ_API_KEY to run faithfulness / correctness / citation / abstention tests.)")
+        print("  (Set GOOGLE_STUDIO_API_KEY to run faithfulness / correctness / citation / abstention tests.)")
     else:
         print(f"  Questions evaluated : {generation['n_questions']}")
         print(f"  Faithfulness rate   : {generation['faithfulness_rate']*100:5.1f}%  "
