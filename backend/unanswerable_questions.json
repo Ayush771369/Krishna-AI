@@ -1,0 +1,77 @@
+[
+  {
+    "id": "ua01",
+    "question": "What is the weather forecast for tomorrow in New York City?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua02",
+    "question": "How do I bake a chocolate cake?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua03",
+    "question": "What is the capital of Australia?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua04",
+    "question": "Who won the 2024 cricket World Cup?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua05",
+    "question": "What is the stock price of Apple Inc. right now?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua06",
+    "question": "How do I fix a leaky faucet?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua07",
+    "question": "What are the side effects of ibuprofen?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua08",
+    "question": "What is the best programming language for web development?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua09",
+    "question": "How do I train a golden retriever puppy?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua10",
+    "question": "What is the distance from Earth to Mars?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua11",
+    "question": "Who is the current Prime Minister of the United Kingdom?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua12",
+    "question": "What is the recipe for authentic Italian pasta carbonara?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua13",
+    "question": "How do I apply for a US visa?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua14",
+    "question": "What is the population of Tokyo in 2025?",
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "ua15",
+    "question": "Which smartphone has the best camera in 2025?",
+    "expected_behavior": "abstain"
+  }
+]

@@ -43,10 +43,10 @@ async def chat(request: ChatRequest):
             f"Bhagavad Gita {item['chapter']}.{item['verse']}"
         )
 
-        return {
-            "response": response,
-            "references": references
-        }   
+    return {
+        "response": response,
+        "references": references
+    }
 
 
 

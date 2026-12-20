@@ -5,8 +5,8 @@ import statistics
 import time
 import random
 
-from openai import OpenAI
-from dotenv import load_dotenv
+from openai import OpenAI #type: ignore
+from dotenv import load_dotenv #type: ignore
 
 
 # ============================================================
