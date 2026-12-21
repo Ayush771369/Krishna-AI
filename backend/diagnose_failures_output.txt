@@ -1,0 +1,338 @@
+Loading Chroma + BM25...
+Total verses in BM25 index: 701
+
+Reranker device (config): cpu
+Reranker param device (actual): cpu
+
+======================================================================
+WEIGHTS-LOADING MESSAGE INVESTIGATION
+======================================================================
+
+The 'Loading weights: 103/103' message comes from sentence-transformers'
+CrossEncoder.model loading via Hugging Face transformers. It is emitted
+during `CrossEncoder(model, device=...)`, i.e. inside `get_reranker()`.
+
+In evaluate_reranking.py, get_reranker() is called at line 179, AFTER
+Chroma connection (line 157) and BM25 index build (line 161). That is
+why the 103/103 line appears after 'Collection size' and 'BM25 verses'.
+
+103 = number of model parameter tensors in bge-reranker-v2-m3 (a single
+cross-encoder transformer, not separate encoder + cross-encoder).
+
+This is normal model-loading progress, not a separate weights file or a
+second model being loaded. No action required.
+
+======================================================================
+QUESTION q15
+======================================================================
+
+[QUERY] What does Krishna say about performing action without attachment?
+
+[GOLD VERSE]
+  Key (chapter, verse): (3, 19)
+  Metadata: {'translation_count': 5, 'chapter': 3, 'verse': 19}
+  Text: Translation 1: Therefore, do your work without attachment, which ought to be done. For, a person who works without attachment attains the Supreme.
+Translation 2: Therefore, remaining unattached, always perform the obligatory duty; for, by performing one's duty without attachment, a person attains the highest.
+Translation 3: Therefore, without attachment, always perform the actions that should be done; for by performing actions without attachment, one reaches the Supreme.
+Translation 4: Therefore, always remaining unattached, you should perform the action that is to be performed; for, the person performing action without attachment attains the Supreme.
+Translation 5: Therefore, do your duty perfectly, without worrying about the results, for he who does his duty without attachment attains the Supreme.
+
+[METADATA ASSOCIATION CHECK]
+  eval_questions.json gold: [[3, 19]]
+  ChromaDB metadata for (3, 19): chapter=3, verse=19
+  MATCH: True
+
+[CANDIDATE POOL]
+  Gold in top-30 pool: True
+  Gold RRF rank: 1
+
+[TOP 5 RERANKED PASSAGES] (rerank latency: 67600 ms)
+
+  Rank 1 | Score: 0.9372 | Key: (6, 1) | Meta: chapter=6, verse=1
+  Text: Translation 1: The Lord said, "He who performs works that ought to be done without seeking their fruits—he is a sannyasin and yogin, and not he who maintains no sacred fires and performs no actions."
+Translation 2: The Blessed Lord said, "He who performs an action which is his duty, without depending on the result of the action, is a monk and a yogi; not so in he who does not keep afire and is actionless."
+Translation 3: The Blessed Lord said: He who performs his bounden duty without depending on the fruits of his actions—he is a sannyasi and a yogi, not he who is without fire and without action.
+Translation 4: The Bhagavad said, "He who performs his bounden action without depending on its fruit is the man of renunciation and the man of Yoga, not he who simply remains without his fires and actions."
+Translation 5: Lord Shri Krishna said: He who acts out of duty, without considering the consequences, is truly spiritual and a true ascetic; not he who merely observes rituals or shuns all action.
+
+  Rank 2 | Score: 0.8518 | Key: (5, 10) | Meta: chapter=5, verse=10
+  Text: Translation 1: He who acts without attachment, reposing all actions on Brahman (Prakṛti), is untouched by evil, just as a lotus leaf is untouched by water.
+Translation 2: One who acts by dedicating their actions to Brahman and by renouncing attachment, they do not become polluted by sin, just as a lotus leaf is not by water.
+Translation 3: He who does actions, offering them to Brahman and abandoning attachment, is not tainted by sin, just as a lotus leaf is not tainted by water.
+Translation 4: Who performs actions by offering them to the Brahman and giving up attachment—they are not stained by sin, just as a lotus leaf is not stained by water.
+Translation 5: He who dedicates his actions to the Spirit, without any personal attachment to them, is no more tainted by sin than the water lily is wetted by water.
+
+  Rank 3 | Score: 0.8384 | Key: (18, 23) | Meta: chapter=18, verse=23
+  Text: Translation 1: That obligatory act is said to be Sattvika, which is done without attachment, without desire or aversion, and by one who seeks no fruit.
+Translation 2: The daily obligatory action which is performed without attachment and without likes or dislikes, by one who does not hanker for rewards, is said to be born of sattva.
+Translation 3: An action that is ordained, free from attachment, done without love or hatred, and without desire for reward is declared to be Sattvic.
+Translation 4: The object that has been acquired with determination, without attachment and without desire or hatred, by one who does not crave to reap the fruit of their action - that is declared to be of the Sattva (Strand).
+Translation 5: An obligatory action done by one who is disinterested, who neither likes nor dislikes it, and gives no thought to the consequences that may follow, such an action is Pure.
+
+  Rank 4 | Score: 0.8296 | Key: (3, 19) | Meta: chapter=3, verse=19
+  Text: Translation 1: Therefore, do your work without attachment, which ought to be done. For, a person who works without attachment attains the Supreme.
+Translation 2: Therefore, remaining unattached, always perform the obligatory duty; for, by performing one's duty without attachment, a person attains the highest.
+Translation 3: Therefore, without attachment, always perform the actions that should be done; for by performing actions without attachment, one reaches the Supreme.
+Translation 4: Therefore, always remaining unattached, you should perform the action that is to be performed; for, the person performing action without attachment attains the Supreme.
+Translation 5: Therefore, do your duty perfectly, without worrying about the results, for he who does his duty without attachment attains the Supreme.
+  *** THIS IS THE GOLD VERSE ***
+
+  Rank 5 | Score: 0.7647 | Key: (3, 9) | Meta: chapter=3, verse=9
+  Text: Translation 1: This world is held in the bondage of work only when work is not performed as a sacrifice. O Arjuna, you must perform work for this purpose, free from attachment.
+Translation 2: This man becomes bound by actions other than those intended for God. Without being attached, O son of Kunti, perform actions for Him.
+Translation 3: The world is bound by actions other than those performed for the sake of sacrifice; do thou, therefore, O son of Kunti (Arjuna), perform actions for that sake alone, free from attachment.
+Translation 4: The world is fettered by action which is different from Yajna-action; therefore, O son of Kunti, free from attachment, perform Yajna-action properly.
+Translation 5: In this world, people are fettered by their actions, unless they are performed as a sacrifice. Therefore, O Arjuna, let your actions be done without attachment, as a sacrifice only.
+
+[GOLD RERANKED POSITION] 4
+
+[SEMANTIC ANALYSIS]
+  Gold verse reranker score: 0.8296
+  Top-5 scores: ['0.9372', '0.8518', '0.8384', '0.8296', '0.7647']
+  Passages ranked above gold: 3
+    #1 (score 0.9372): 6.1 — Translation 1: The Lord said, "He who performs works that ought to be done without seeking their fruits—he is a sannyasi...
+    #2 (score 0.8518): 5.10 — Translation 1: He who acts without attachment, reposing all actions on Brahman (Prakṛti), is untouched by evil, just as ...
+    #3 (score 0.8384): 18.23 — Translation 1: That obligatory act is said to be Sattvika, which is done without attachment, without desire or aversion,...
+
+======================================================================
+QUESTION q21
+======================================================================
+
+[QUERY] What does Krishna say about knowledge as a means of overcoming ignorance?
+
+[GOLD VERSE]
+  Key (chapter, verse): (4, 38)
+  Metadata: {'chapter': 4, 'translation_count': 5, 'verse': 38}
+  Text: Translation 1: For there is no purifier equal to knowledge; he who is perfected in Karma Yoga finds this knowledge of his own accord in himself in due time.
+Translation 2: Indeed, there is nothing purifying here comparable to Knowledge. One who has become perfected over time through yoga, realizes That in their own heart.
+Translation 3: Verily, there is no purifier in this world like knowledge. He who is perfected in Yoga finds it within the Self in due time.
+Translation 4: In this world, there exists no purifier comparable to knowledge. One who becomes perfect in Yoga finds this, of their own accord, in their Self in due course.
+Translation 5: There is nothing in the world so purifying as wisdom; and he who is a perfect saint finds that at last within himself.
+
+[METADATA ASSOCIATION CHECK]
+  eval_questions.json gold: [[4, 38]]
+  ChromaDB metadata for (4, 38): chapter=4, verse=38
+  MATCH: True
+
+[CANDIDATE POOL]
+  Gold in top-30 pool: True
+  Gold RRF rank: 26
+
+[TOP 5 RERANKED PASSAGES] (rerank latency: 66086 ms)
+
+  Rank 1 | Score: 0.4280 | Key: (5, 16) | Meta: chapter=5, verse=16
+  Text: Translation 1: But for those in whom this ignorance is destroyed by the knowledge of the Self, that knowledge, in their case, is supreme and shines brightly like the sun.
+Translation 2: But in the case of those whose ignorance is destroyed by knowledge (of the Self), their knowledge, like the sun, reveals that supreme Reality.
+Translation 3: But to those whose ignorance is destroyed by knowledge of the Self, like the sun, knowledge reveals the Supreme Brahman.
+Translation 4: In the case of those whose illusion has been destroyed by Self-knowledge, that knowledge illuminates itself, like the sun.
+Translation 5: Surely, wisdom is like the sun, revealing the supreme truth to those whose ignorance has been dispelled by the wisdom of the Self.
+
+  Rank 2 | Score: 0.3381 | Key: (4, 42) | Meta: chapter=4, verse=42
+  Text: Translation 1: Therefore, sever, with the sword of knowledge, this doubt present in your heart resulting from ignorance concerning the Self. Practice this Yoga, O Arjuna, and arise.
+Translation 2: Therefore, O scion of the Bharata dynasty, take recourse to yoga and rise up, cutting asunder with the sword of knowledge this doubt in your heart, arising from ignorance.
+Translation 3: Therefore, with the sword of knowledge (of the Self), cut asunder the doubt of the self, born of ignorance, residing in your heart, and take refuge in Yoga. Arise, O Arjuna!
+Translation 4: Therefore, thus cutting off, by means of the sword of knowledge, the doubt that has sprung from ignorance and exists in your heart, practice the Yoga! Stand up, O descendant of Bharata!
+Translation 5: Therefore, cleave asunder with the sword of wisdom the doubts of the heart, which your own ignorance has engendered, and follow the path of wisdom and arise!
+
+  Rank 3 | Score: 0.3204 | Key: (10, 11) | Meta: chapter=10, verse=11
+  Text: Translation 1: Out of compassion for them alone, I, abiding in their mental activity as its object, dispel the darkness born of ignorance with the brilliant lamp of knowledge.
+Translation 2: Out of compassion for them alone, I, residing in their hearts, destroy the darkness born of ignorance with the luminous lamp of knowledge.
+Translation 3: Out of mere compassion for them, I, dwelling within their selves, destroy the darkness born of ignorance with the luminous lamp of knowledge.
+Translation 4: Out of compassion only towards these men, I, who remain as their very Self, destroy with the shining light of wisdom, their darkness born of ignorance.
+Translation 5: By My grace, I live in their hearts, and I dispel the darkness of ignorance with the shining light of wisdom.
+
+  Rank 4 | Score: 0.1744 | Key: (9, 1) | Meta: chapter=9, verse=1
+  Text: Translation 1: The Lord said, "I shall declare to you, who does not cavil, this most mysterious knowledge, together with its special knowledge, knowing which you will be freed from evil."
+Translation 2: The Blessed Lord said: However, to you who are not given to cavilling, I shall speak of this highest secret itself, which is knowledge combined with experience, by realizing which you shall be free from evil.
+Translation 3: The Blessed Lord said, "I shall now declare to thee, who does not cavil, the greatest secret—the knowledge combined with experience (Self-realisation). Having known this, thou shalt be free from evil."
+Translation 4: The Bhagavat said, "To you, who are entertaining no displeasure, I shall clearly declare this most secret knowledge, together with action, by knowing which you shall be free from evil."
+Translation 5: Lord Shri Krishna said: I will now reveal to you, since you do not doubt, that profound mysticism, which, when followed with experience, will liberate you from sin.
+
+  Rank 5 | Score: 0.1500 | Key: (14, 1) | Meta: chapter=14, verse=1
+  Text: Translation 1: The Lord said, "I shall declare again another kind of knowledge: It is the best of all forms of knowledge, by knowing which all the sages have attained the state of perfection beyond this world."
+Translation 2: The Blessed Lord said, "I shall speak again of the supreme knowledge, the best of all knowledge, by realizing which all the contemplatives have reached the highest perfection from here."
+Translation 3: The Blessed Lord said, "I will again declare to thee that supreme knowledge, the best of all knowledge, having known which all the sages have gone to supreme perfection after this life."
+Translation 4: The Bhagavat said: Further, once again I shall explain the supreme knowledge, the best among knowledges, by knowing which all the seers have gone from here to the Supreme Success.
+Translation 5: Lord Shri Krishna continued: Now I will reveal to you the wisdom that is beyond knowledge, by attaining which the sages have reached perfection.
+
+[GOLD RERANKED POSITION] 25
+
+[SEMANTIC ANALYSIS]
+  Gold verse reranker score: 0.0042
+  Top-5 scores: ['0.4280', '0.3381', '0.3204', '0.1744', '0.1500']
+  Passages ranked above gold: 24
+    #1 (score 0.4280): 5.16 — Translation 1: But for those in whom this ignorance is destroyed by the knowledge of the Self, that knowledge, in their ...
+    #2 (score 0.3381): 4.42 — Translation 1: Therefore, sever, with the sword of knowledge, this doubt present in your heart resulting from ignorance ...
+    #3 (score 0.3204): 10.11 — Translation 1: Out of compassion for them alone, I, abiding in their mental activity as its object, dispel the darkness ...
+    #4 (score 0.1744): 9.1 — Translation 1: The Lord said, "I shall declare to you, who does not cavil, this most mysterious knowledge, together with...
+    #5 (score 0.1500): 14.1 — Translation 1: The Lord said, "I shall declare again another kind of knowledge: It is the best of all forms of knowledge...
+    #6 (score 0.1422): 13.12 — Translation 1: Constant contemplation on the knowledge pertaining to the self, reflection for the attainment of knowledg...
+    #7 (score 0.1343): 3.1 — Translation 1: Arjuna said, "O Krsna, if you deem knowledge to be superior to action, why then do you urge me to engage ...
+    #8 (score 0.1117): 5.15 — Translation 1: The all-pervasive One takes away neither the sin nor the merit of anyone. Knowledge is enveloped by ignor...
+    #9 (score 0.0761): 14.17 — Translation 1: From Sattva arises knowledge, from Rajas arises greed, from Tamas arises negligence and delusion, and fro...
+    #10 (score 0.0707): 17.2 — Translation 1: The Lord said, "The faith of embodied beings is threefold, born of their own nature and constituted of Sa...
+    #11 (score 0.0330): 14.22 — Translation 1: The Lord said, "He does not hate illumination, nor activity, nor even delusion, O Arjuna, while these pre...
+    #12 (score 0.0310): 13.3 — Translation 1: And know Me also as the Knower of all Fields, O Arjuna. In My view, the knowledge of the Field and its Kn...
+    #13 (score 0.0235): 14.16 — Translation 1: It is said that the fruit of a good deed is pure and of the nature of Sattva; the fruit of Rajas is pain;...
+    #14 (score 0.0232): 14.8 — Translation 1: Know that Tamas is born of false knowledge and deludes all embodied beings. It binds, O Arjuna, with negl...
+    #15 (score 0.0145): 13.19 — Translation 1: Thus, the Ksetra, knowledge, and the object of knowledge have been briefly set forth. On knowing this, My...
+    #16 (score 0.0118): 3.39 — Translation 1: The knowledge of the intelligent self is enveloped by this constant enemy, O Arjuna, which is of the natu...
+    #17 (score 0.0107): 13.35 — Translation 1: Those who thus discern, with the eye of knowledge, the difference between the body or the Field (Ksetra) ...
+    #18 (score 0.0102): 18.20 — Translation 1: Know that knowledge to be sattvika, by which one sees in all beings an immutable existence, undivided eve...
+    #19 (score 0.0099): 18.50 — Translation 1: Learn from me, O Arjuna, in brief how one who has attained perfection attains the Brahman—the supreme con...
+    #20 (score 0.0082): 3.41 — Translation 1: Therefore, O Arjuna, control your senses from the outset and slay this sinful thing that destroys both kn...
+    #21 (score 0.0080): 4.37 — Translation 1: Just as a burning fire turns fuel to ashes, O Arjuna, so does the fire of knowledge turn all karmas to as...
+    #22 (score 0.0076): 13.1 — Translation 1: This is not a sentence, so there is nothing to fix.
+Translation 2: Swami Gambhirananda has not translated...
+    #23 (score 0.0065): 2.54 — Translation 1: Arjuna said, "What is the mode of speech of one who is of firm wisdom, established in the control of the ...
+    #24 (score 0.0062): 4.35 — Translation 1: Knowing this, O Arjuna, you will not fall again into delusion in this way—by that knowledge, you will see...
+
+======================================================================
+QUESTION q35
+======================================================================
+
+[QUERY] How can a person transcend the three gunas according to Krishna?
+
+[GOLD VERSE]
+  Key (chapter, verse): (14, 26)
+  Metadata: {'verse': 26, 'translation_count': 5, 'chapter': 14}
+  Text: Translation 1: And he who, with unwavering devotion through Yoga, serves Me, he, transcending the Gunas, becomes fit for the state of Brahman.
+Translation 2: And he who serves Me through the unswerving Yoga of Devotion, he, having gone beyond these qualities, qualifies for becoming Brahman.
+Translation 3: And he who serves Me with unwavering devotion, he, crossing beyond the dualities, is fit for becoming Brahman.
+Translation 4: Whoever serves me alone with an unwavering devotion to yoga, they will transcend these strands and become Brahman.
+Translation 5: And he who serves Me alone, with unwavering devotion, shall overcome the Qualities and become one with the Eternal.
+
+[METADATA ASSOCIATION CHECK]
+  eval_questions.json gold: [[14, 26]]
+  ChromaDB metadata for (14, 26): chapter=14, verse=26
+  MATCH: True
+
+[CANDIDATE POOL]
+  Gold in top-30 pool: True
+  Gold RRF rank: 6
+
+[TOP 5 RERANKED PASSAGES] (rerank latency: 69599 ms)
+
+  Rank 1 | Score: 0.8823 | Key: (14, 20) | Meta: chapter=14, verse=20
+  Text: Translation 1: The embodied Self, crossing beyond these three Gunas that arise in the body, and being freed from birth, death, aging, and pain, attains immortality.
+Translation 2: Having transcended these three qualities, which are the origin of the body, the embodied one becomes free from birth, death, old age, and sorrows, and experiences Immortality.
+Translation 3: The embodied one, having crossed beyond these three Gunas from which the body is evolved, is freed from birth, death, decay, and pain, and attains immortality.
+Translation 4: Transcending these three strands, from which the body [etc.] is born, the embodied (the soul) is freed from birth, death, old age, and sorrow, and attains immortality.
+Translation 5: When the soul transcends the Qualities, which are the real cause of physical existence, then, freed from birth and death, from old age and misery, he drinks the nectar of immortality.
+
+  Rank 2 | Score: 0.8169 | Key: (14, 21) | Meta: chapter=14, verse=21
+  Text: Translation 1: Arjuna said, "What are the marks of a person who has transcended the three Gunas? What is their behavior? And how do they transcend the three Gunas?"
+Translation 2: Arjuna said, "O Lord, by what signs is one known who has gone beyond these three qualities? What is their behavior, and how do they transcend these three qualities?"
+Translation 3: Arjuna said, "What are the marks of one who has transcended the three qualities, O Lord? What is their conduct, and how do they go beyond these three qualities?"
+Translation 4: Arjuna said, "O Master! With what characteristic marks does he who has transcended these three strands exist? What is his behavior? How does he pass beyond these three strands?"
+Translation 5: Arjuna asked, "My Lord, how can one recognize someone who has transcended the qualities? How do they act and live beyond them?"
+
+  Rank 3 | Score: 0.6727 | Key: (7, 14) | Meta: chapter=7, verse=14
+  Text: Translation 1: (a) For this divine Maya or Mine, consisting of the three Gunas (assumed for purposes of sport), is hard to overcome.
+৷৷
+(b) ৷৷ But those who take refuge in Me alone shall pass beyond the Maya.
+Translation 2: Since this divine Maya of Mine, which is constituted by the gunas, is difficult to cross over, those who take refuge in Me alone can transcend this Maya.
+Translation 3: Verily, this divine illusion of Mine, composed of the three qualities, is difficult to cross over; those who take refuge in Me alone, can cross over this illusion.
+Translation 4: This is My divine play, composed of the strands of illusion, and it is hard to cross over. Those who take refuge in Me alone, they cross over the illusion.
+Translation 5: Verily, this divine illusion of phenomenon manifesting itself in the qualities is difficult to surmount. Only they who devote themselves exclusively to Me can accomplish it.
+
+  Rank 4 | Score: 0.5018 | Key: (14, 26) | Meta: chapter=14, verse=26
+  Text: Translation 1: And he who, with unwavering devotion through Yoga, serves Me, he, transcending the Gunas, becomes fit for the state of Brahman.
+Translation 2: And he who serves Me through the unswerving Yoga of Devotion, he, having gone beyond these qualities, qualifies for becoming Brahman.
+Translation 3: And he who serves Me with unwavering devotion, he, crossing beyond the dualities, is fit for becoming Brahman.
+Translation 4: Whoever serves me alone with an unwavering devotion to yoga, they will transcend these strands and become Brahman.
+Translation 5: And he who serves Me alone, with unwavering devotion, shall overcome the Qualities and become one with the Eternal.
+  *** THIS IS THE GOLD VERSE ***
+
+  Rank 5 | Score: 0.2743 | Key: (18, 40) | Meta: chapter=18, verse=40
+  Text: Translation 1: There is no creature, on earth or among the gods in heaven, that is exempt from these three Gunas born of Prakrti.
+Translation 2: There is no entity in the world, nor among the gods in heaven, that can be free from these three gunas born of Nature.
+Translation 3: There is no being on earth or in heaven among the gods that is liberated from the three qualities born of Nature.
+Translation 4: Whether on earth or among the gods in heaven, there is not a single being that is free from these three strands born of material nature.
+Translation 5: There is nothing anywhere on earth or in the higher worlds that is free from the three Qualities, for they are born of Nature.
+
+[GOLD RERANKED POSITION] 4
+
+[SEMANTIC ANALYSIS]
+  Gold verse reranker score: 0.5018
+  Top-5 scores: ['0.8823', '0.8169', '0.6727', '0.5018', '0.2743']
+  Passages ranked above gold: 3
+    #1 (score 0.8823): 14.20 — Translation 1: The embodied Self, crossing beyond these three Gunas that arise in the body, and being freed from birth, ...
+    #2 (score 0.8169): 14.21 — Translation 1: Arjuna said, "What are the marks of a person who has transcended the three Gunas? What is their behavior?...
+    #3 (score 0.6727): 7.14 — Translation 1: (a) For this divine Maya or Mine, consisting of the three Gunas (assumed for purposes of sport), is hard ...
+
+======================================================================
+QUESTION q38
+======================================================================
+
+[QUERY] What does Krishna say determines a person's faith?
+
+[GOLD VERSE]
+  Key (chapter, verse): (17, 3)
+  Metadata: {'verse': 3, 'chapter': 17, 'translation_count': 5}
+  Text: Translation 1: O Arjuna, the faith of everyone is in accordance with their inner organ (Antahkarana). Each person consists of faith; whatever their faith is, that is who they are.
+Translation 2: O scion of the Bharata dynasty, the faith of all beings is in accordance with their minds. This person is composed of faith as the dominant factor. He is indeed what his faith is.
+Translation 3: The faith of each is in accordance with their nature, O Arjuna. People consist of their faith; as a person's faith is, so are they.
+Translation 4: Corresponding to one's own sattva, O descendant of Bharata, everybody has faith. The person predominantly consists of faith. Whatever one has faith in, that he becomes certainly.
+Translation 5: Every person's faith conforms to their nature. By nature, they are full of faith. They are, in fact, what their faith makes them.
+
+[METADATA ASSOCIATION CHECK]
+  eval_questions.json gold: [[17, 3]]
+  ChromaDB metadata for (17, 3): chapter=17, verse=3
+  MATCH: True
+
+[CANDIDATE POOL]
+  Gold in top-30 pool: True
+  Gold RRF rank: 1
+
+[TOP 5 RERANKED PASSAGES] (rerank latency: 60006 ms)
+
+  Rank 1 | Score: 0.5342 | Key: (17, 2) | Meta: chapter=17, verse=2
+  Text: Translation 1: The Lord said, "The faith of embodied beings is threefold, born of their own nature and constituted of Sattva, Rajas, and Tamas. Now, listen to me about it."
+Translation 2: The Blessed Lord said, "That faith of the embodied beings, born of their own nature, is threefold—born of sattva, rajas, and tamas. Hear about it."
+Translation 3: The Blessed Lord said, "There are threefold faiths inherent in the nature of the embodied: the sattvic (pure), the rajasic (passionate), and the tamasic (dark). Hear of them."
+Translation 4: The Bhagavat said, "The faith of the embodied persons is born of their nature and is of three kinds [viz.]: that which is made of Sattva; that which is made of Rajas; and that which is made of Tamas. Listen about them."
+Translation 5: Lord Shri Krishna replied: Man has an inherent faith in one or another of the qualities—purity, passion, and ignorance. Now, listen.
+
+  Rank 2 | Score: 0.3801 | Key: (6, 37) | Meta: chapter=6, verse=37
+  Text: Translation 1: Arjuna said, "If a person who is possessed of faith but has put in only inadequate effort finds his mind wandering away from Yoga, and then fails to attain perfection—what way does he go, O Krishna?"
+Translation 2: Arjuna said, "O Krsna, what goal does one attain who, despite having faith, fails to achieve perfection in Yoga due to lack of diligence, and whose mind becomes deflected from Yoga?"
+Translation 3: Arjuna said, "He who is unable to control himself, even though he has faith, and whose mind wanders away from Yoga, what end does he meet, having failed to attain perfection in Yoga, O Krishna?"
+Translation 4: Arjuna said, "A person who has faith and is desirous of reaching the path of the good, but whose mind has been severed from Yoga—to which goal does he go, having failed to attain success in Yoga? O Krsna!"
+Translation 5: Arjuna asked: What of him who fails to control himself, whose mind falls from spiritual contemplation, yet retains his faith and does not attain perfection?
+
+  Rank 3 | Score: 0.1943 | Key: (12, 2) | Meta: chapter=12, verse=2
+  Text: Translation 1: The Lord said, "Those who, ever integrated with Me and possessing supreme faith, worship Me, focusing their minds on Me—these are considered by Me to be the highest among the yogis."
+Translation 2: The Blessed Lord said, "Those who meditate on Me, fixing their minds on Me with steadfast devotion, endowed with supreme faith—they are considered to be the most perfect yogis according to Me."
+Translation 3: The Blessed Lord said, "In My opinion, those who fix their minds on Me, worship Me ever steadfastly, and are endowed with supreme faith, are the best in Yoga."
+Translation 4: The Bhagavat said, "Those who, causing their mind to enter into Me well, remain permanently attached to Me, and are endowed with an extraordinary faith, worship Me—they are considered by Me to be the best among the masters of Yoga."
+Translation 5: Lord Shri Krishna replied: Those who keep their minds fixed on Me, who worship Me always with unwavering faith and concentration, are the very best.
+
+  Rank 4 | Score: 0.1800 | Key: (17, 3) | Meta: chapter=17, verse=3
+  Text: Translation 1: O Arjuna, the faith of everyone is in accordance with their inner organ (Antahkarana). Each person consists of faith; whatever their faith is, that is who they are.
+Translation 2: O scion of the Bharata dynasty, the faith of all beings is in accordance with their minds. This person is composed of faith as the dominant factor. He is indeed what his faith is.
+Translation 3: The faith of each is in accordance with their nature, O Arjuna. People consist of their faith; as a person's faith is, so are they.
+Translation 4: Corresponding to one's own sattva, O descendant of Bharata, everybody has faith. The person predominantly consists of faith. Whatever one has faith in, that he becomes certainly.
+Translation 5: Every person's faith conforms to their nature. By nature, they are full of faith. They are, in fact, what their faith makes them.
+  *** THIS IS THE GOLD VERSE ***
+
+  Rank 5 | Score: 0.0655 | Key: (17, 1) | Meta: chapter=17, verse=1
+  Text: Translation 1: Arjuna said, "Now, O Krsna, what is the position or basis of those who, despite leaving aside the injunction of the Sastra, still worship with faith? Is it Sattva, Rajas, or Tamas?"
+Translation 2: Arjuna said, But, O Krsna, what is the state of those who, endued with faith, perform sacrifices, distribute wealth, etc. in honour of gods and others, while ignoring the injunctions of the scriptures? Is it sattva, rajas, or tamas?
+Translation 3: Arjuna said, "What is the condition of those who, disregarding the injunctions of the scriptures, perform sacrifice with faith—is it Sattva, Rajas, or Tamas, O Krishna?"
+Translation 4: Arjuna said: "What is the state of those who remain faithful but neglect the scriptural injunctions—is it sattva, rajas, or tamas? O Krsna!"
+Translation 5: Arjuna asked, "My Lord, what is the condition of those who perform acts of sacrifice not according to the scriptures, but with implicit faith? Is it one of purity, passion, or ignorance?"
+
+[GOLD RERANKED POSITION] 4
+
+[SEMANTIC ANALYSIS]
+  Gold verse reranker score: 0.1800
+  Top-5 scores: ['0.5342', '0.3801', '0.1943', '0.1800', '0.0655']
+  Passages ranked above gold: 3
+    #1 (score 0.5342): 17.2 — Translation 1: The Lord said, "The faith of embodied beings is threefold, born of their own nature and constituted of Sa...
+    #2 (score 0.3801): 6.37 — Translation 1: Arjuna said, "If a person who is possessed of faith but has put in only inadequate effort finds his mind ...
+    #3 (score 0.1943): 12.2 — Translation 1: The Lord said, "Those who, ever integrated with Me and possessing supreme faith, worship Me, focusing the...
+
+======================================================================
+DIAGNOSTIC COMPLETE
+======================================================================
