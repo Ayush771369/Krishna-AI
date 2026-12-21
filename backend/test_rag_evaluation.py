@@ -53,7 +53,7 @@ except Exception as exc:  # pragma: no cover - import guard
 
 EVAL_FILE = Path(__file__).resolve().parent / "eval_questions.json"
 
-GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -183,7 +183,7 @@ def run_retrieval_metrics(retrieve_fn, questions: list[dict[str, Any]]) -> dict[
 
 
 def _build_judge_client():
-    api_key = os.getenv("GOOGLE_STUDIO_API_KEY")
+    api_key = os.getenv("GROQ_API_KEY") or os.getenv("GOOGLE_STUDIO_API_KEY")
     if not api_key:
         return None
     try:
