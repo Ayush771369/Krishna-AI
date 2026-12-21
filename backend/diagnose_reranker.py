@@ -139,19 +139,19 @@ aligned_pairs = [
     (first_q, key_to_doc[k]) for k in candidate_keys if k in key_to_doc
 ]
 if aligned_pairs:
-    toks = reranker.tokenizer(
+    # Batched tokenization with dynamic padding (matches what
+    # CrossEncoder.predict does internally).
+    batch_tok = reranker.tokenizer(
         [p[0] for p in aligned_pairs],
         [p[1] for p in aligned_pairs],
         truncation=True,
-        padding=False,
+        padding=True,
         return_tensors="pt",
     )
-    lengths = toks["input_ids"].shape[1]  # padded to max in batch when padding=True
-    # With padding=False each row keeps its own length; report per-row:
-    import itertools
-
+    # Actual unpadded lengths per pair, derived from the attention mask
+    # (not the padded tensor width, which would overstate the average).
     per_row_lengths = [
-        len(ids) for ids in toks["input_ids"].tolist()
+        int(sum(mask)) for mask in batch_tok["attention_mask"].tolist()
     ]
     print(
         "[SEQ] q01 pool: min=%d max=%d avg=%.1f tokens over %d pairs"
