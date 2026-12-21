@@ -1,6 +1,8 @@
+import os # type: ignore
 import chromadb # type: ignore
 import re
 from rank_bm25 import BM25Okapi # type: ignore
+from sentence_transformers import CrossEncoder # type: ignore
 
 client = chromadb.PersistentClient(path="./db")
 
@@ -87,6 +89,72 @@ _RRF_K = 60
 _HYBRID_CANDIDATE_K = 50
 
 
+# ---------------------------------------------------------------------------
+# Cross-encoder reranking (BAAI/bge-reranker-v2-m3)
+#
+# Loaded lazily as a singleton. Off by default; enable with
+# KRISHNA_USE_RERANKER=true. Attempts CUDA, falls back to CPU on OOM.
+# ---------------------------------------------------------------------------
+
+_RERANKER = None
+_RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
+USE_RERANKER = os.environ.get("KRISHNA_USE_RERANKER", "").lower() == "true"
+
+
+def _cuda_available():
+
+    try:
+
+        import torch  # type: ignore
+
+        return bool(torch.cuda.is_available())
+
+    except Exception:
+
+        return False
+
+
+def get_reranker():
+
+    global _RERANKER
+
+    if _RERANKER is not None:
+
+        return _RERANKER
+
+    device = "cuda" if _cuda_available() else "cpu"
+
+    try:
+
+        _RERANKER = CrossEncoder(
+            _RERANKER_MODEL,
+            device=device
+        )
+
+    except Exception:
+
+        # CUDA out of memory or any CUDA problem: fall back to CPU.
+
+        if device == "cuda":
+
+            try:
+
+                _RERANKER = CrossEncoder(
+                    _RERANKER_MODEL,
+                    device="cpu"
+                )
+
+            except Exception:
+
+                _RERANKER = None
+
+        else:
+
+            _RERANKER = None
+
+    return _RERANKER
+
+
 def _dense_verse_keys(query, k=_HYBRID_CANDIDATE_K):
 
     results = collection.query(
@@ -153,6 +221,92 @@ def retrieve_verses_hybrid(query, n_results=3):
         _verse_key(m): d
         for d, m in zip(_bm25_verses, _bm25_metadatas)
     }
+    verses = [key_to_doc[k] for k in top_keys if k in key_to_doc]
+
+    context = "\n".join(verses)
+
+    return context, metadatas
+
+
+def retrieve_verses_hybrid_reranked(query, n_results=3, rrf_top_n=30):
+
+    # Stage 1: existing hybrid fusion (logic unchanged).
+
+    dense_keys = _dense_verse_keys(query)
+
+    _build_bm25_index()  # ensure BM25 index is built for document lookup
+
+    bm25_keys = _bm25_verse_keys(query)
+
+    fused_keys = _reciprocal_rank_fusion(dense_keys, bm25_keys)
+
+    # Keep the top rrf_top_n candidates (e.g. RRF top 30).
+
+    candidate_keys = fused_keys[:rrf_top_n]
+
+    # Verse-level documents for the candidates.
+
+    key_to_doc = {
+        _verse_key(m): d
+        for d, m in zip(_bm25_verses, _bm25_metadatas)
+    }
+
+    candidate_docs = [
+        key_to_doc[k] for k in candidate_keys if k in key_to_doc
+    ]
+
+    # De-duplicate at verse level (fused keys are already unique, but be safe).
+
+    seen = set()
+
+    uniq_keys = []
+
+    uniq_docs = []
+
+    for k, d in zip(candidate_keys, candidate_docs):
+
+        if k in seen:
+
+            continue
+
+        seen.add(k)
+
+        uniq_keys.append(k)
+
+        uniq_docs.append(d)
+
+    # Stage 2: cross-encoder reranking.
+
+    reranker = get_reranker()
+
+    if reranker is not None and uniq_docs:
+
+        pairs = [(query, doc) for doc in uniq_docs]
+
+        scores = reranker.predict(
+            pairs,
+            batch_size=32,
+            show_progress_bar=False
+        )
+
+        ranked = sorted(
+            zip(uniq_keys, uniq_docs, scores),
+            key=lambda x: float(x[2]),
+            reverse=True
+        )
+
+        final_keys = [k for k, _, _ in ranked]
+
+    else:
+
+        # Reranker unavailable: keep the RRF order (graceful degradation).
+
+        final_keys = list(uniq_keys)
+
+    top_keys = final_keys[:n_results]
+
+    metadatas = _metadatas_for_keys(top_keys)
+
     verses = [key_to_doc[k] for k in top_keys if k in key_to_doc]
 
     context = "\n".join(verses)
