@@ -1,9 +1,7 @@
 import json
+import math
 import os
 import time
-
-import chromadb
-from rank_bm25 import BM25Okapi
 
 import rag
 from rag import (
@@ -23,7 +21,9 @@ from rag import (
 
 DB_PATH = "./db"
 COLLECTION_NAME = "gita"
-QUESTIONS_FILE = "eval_questions.json"
+QUESTIONS_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "eval_questions.json"
+)
 
 # First-stage retrieval depth (dense + bm25 each return this many).
 FIRST_STAGE_K = 50
@@ -32,9 +32,21 @@ FIRST_STAGE_K = 50
 RRF_TOP_N = 30
 
 # Final ranking depths to report.
-EVAL_DEPTHS = [3, 10, 30]
+EVAL_DEPTHS = [1, 3, 5, 10]
 
-RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
+# Baseline results from the existing hybrid pipeline (pre-reranker).
+# Preserved here for comparison; do not modify.
+BASELINE = {
+    "recall_at_1": 0.463,
+    "recall_at_3": 0.659,
+    "recall_at_5": 0.659,
+    "recall_at_10": 0.756,
+    "mrr_at_10": 0.5545,
+    "ndcg_at_10": 0.6030,
+    "candidate_recall_at_30": 0.927,
+}
+
+RERANK_MODEL_LABEL = "BAAI/bge-reranker-v2-m3 (local: C:\\Models\\bge-reranker-v2-m3)"
 
 # ============================================================
 # HELPERS
@@ -91,23 +103,11 @@ def ndcg(results, gold, k):
 
     # Binary relevance: the gold verse is the single relevant doc.
 
-    dcg = 0.0
-
     for rank, verse in enumerate(results[:k], start=1):
+        if verse == gold:
+            return 1.0 / math.log2(rank + 1)
 
-        rel = 1.0 if verse == gold else 0.0
-
-        if rel:
-
-            dcg = (2.0 ** rel - 1.0) / __import__("math").log2(rank + 1)
-
-            break
-
-    # Single relevant doc -> ideal DCG is 1.0 (gold at rank 1).
-
-    idcg = 1.0
-
-    return dcg / idcg
+    return 0.0
 
 
 def percentile(values, p):
@@ -171,7 +171,7 @@ print(f"BM25 verses     : {len(rag._bm25_verses)}")
 # LOAD RERANKER (timed separately from per-query latency)
 # ============================================================
 
-print(f"\nReranker model  : {RERANK_MODEL}")
+print(f"\nReranker model  : {RERANK_MODEL_LABEL}")
 print(f"USE_RERANKER    : {USE_RERANKER}")
 
 load_start = time.perf_counter()
@@ -210,6 +210,7 @@ ndcg_scores = {p: {k: [] for k in EVAL_DEPTHS} for p in paths}
 
 latencies = {p: [] for p in paths}
 rerank_latencies = []
+candidate_recall_count = 0
 
 all_results = []
 
@@ -228,7 +229,9 @@ for idx, question in enumerate(questions, start=1):
     # ---------------- Dense ----------------
     start = time.perf_counter()
 
-    dense_keys = dedup_preserve_order(_dense_verse_keys(query, k=FIRST_STAGE_K))
+    dense_keys = dedup_preserve_order(
+        _dense_verse_keys(query, k=FIRST_STAGE_K)
+    )
 
     dense_elapsed = (time.perf_counter() - start) * 1000
 
@@ -248,6 +251,10 @@ for idx, question in enumerate(questions, start=1):
 
     candidate_keys = hybrid_keys[:RRF_TOP_N]
 
+    if gold in candidate_keys:
+
+        candidate_recall_count += 1
+
     candidate_docs = [
         key_to_doc[k] for k in candidate_keys if k in key_to_doc
     ]
@@ -258,7 +265,7 @@ for idx, question in enumerate(questions, start=1):
 
         scores = reranker.predict(
             pairs,
-            batch_size=32,
+            batch_size=rag._RERANKER_BATCH_SIZE,
             show_progress_bar=False
         )
 
@@ -328,6 +335,8 @@ for idx, question in enumerate(questions, start=1):
 
 num_questions = len(questions)
 
+candidate_recall_at_30 = candidate_recall_count / num_questions
+
 
 def aggregate(path):
 
@@ -362,10 +371,10 @@ def fmt_pct(x):
 
 
 print("=" * 72)
-print("RETRIVAL COMPARISON (41 questions)")
+print("RETRIEVAL COMPARISON (41 questions)")
 print("=" * 72)
 
-print(f"\n{'Path':<20} " + " ".join(f"Recall@{k:<5}" for k in EVAL_DEPTHS)
+print(f"\n{'Path':<22} " + " ".join(f"Recall@{k:<5}" for k in EVAL_DEPTHS)
       + f" {'MRR@10':<8} {'nDCG@10':<8}")
 
 for name, rec, mrr_v, ndcg_v in [
@@ -377,19 +386,51 @@ for name, rec, mrr_v, ndcg_v in [
     rec_str = " ".join(fmt_pct(rec[k]) for k in EVAL_DEPTHS)
 
     print(
-        f"{name:<20} {rec_str}  "
+        f"{name:<22} {rec_str}  "
         f"{mrr_v[10]:.4f}      {ndcg_v[10]:.4f}"
     )
+
+# Baseline comparison for Hybrid.
+print()
+print("-" * 72)
+print("BASELINE (existing hybrid pipeline, preserved for comparison)")
+print("-" * 72)
+print(
+    f"Hybrid Recall@1  : {fmt_pct(BASELINE['recall_at_1'])} "
+    f"(measured now: {fmt_pct(hybrid_recall[1])})"
+)
+print(
+    f"Hybrid Recall@3  : {fmt_pct(BASELINE['recall_at_3'])} "
+    f"(measured now: {fmt_pct(hybrid_recall[3])})"
+)
+print(
+    f"Hybrid Recall@5  : {fmt_pct(BASELINE['recall_at_5'])} "
+    f"(measured now: {fmt_pct(hybrid_recall[5])})"
+)
+print(
+    f"Hybrid Recall@10 : {fmt_pct(BASELINE['recall_at_10'])} "
+    f"(measured now: {fmt_pct(hybrid_recall[10])})"
+)
+print(
+    f"Hybrid MRR@10    : {BASELINE['mrr_at_10']:.4f} "
+    f"(measured now: {hybrid_mrr[10]:.4f})"
+)
+print(
+    f"Hybrid nDCG@10   : {BASELINE['ndcg_at_10']:.4f} "
+    f"(measured now: {hybrid_ndcg[10]:.4f})"
+)
 
 # Candidate Recall@30 (pre-rerank) vs final Recall@3 (post-rerank).
 print()
 print("-" * 72)
+print("CANDIDATE POOL vs FINAL RERANKED")
+print("-" * 72)
 print(
-    f"Candidate Recall@30 (pre-rerank, hybrid pool) : "
-    f"{fmt_pct(hybrid_recall[30])}"
+    f"Candidate Recall@30 (pre-rerank, hybrid pool): "
+    f"{fmt_pct(candidate_recall_at_30)}"
 )
 print(
-    f"Final Recall@3 (post-rerank)                  : "
+    f"Final Recall@3 (post-rerank)                 : "
     f"{fmt_pct(rerank_recall[3])}"
 )
 
@@ -404,7 +445,7 @@ print("=" * 72)
 
 print(f"\nModel load time (one-time) : {load_elapsed_ms:.2f} ms")
 
-print(f"\n{'Path':<20} {'avg ms':<9} {'P50 ms':<9} {'P95 ms':<9}")
+print(f"\n{'Path':<22} {'avg ms':<9} {'P50 ms':<9} {'P95 ms':<9}")
 
 for name, p in [
     ("DENSE", "dense"),
@@ -415,7 +456,7 @@ for name, p in [
     vals = latencies[p]
 
     print(
-        f"{name:<20} {sum(vals)/len(vals):<9.2f} "
+        f"{name:<22} {sum(vals)/len(vals):<9.2f} "
         f"{percentile(vals, 0.50):<9.2f} {percentile(vals, 0.95):<9.2f}"
     )
 

@@ -4,7 +4,9 @@ import re
 from rank_bm25 import BM25Okapi # type: ignore
 from sentence_transformers import CrossEncoder # type: ignore
 
-client = chromadb.PersistentClient(path="./db")
+client = chromadb.PersistentClient(
+    path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "db")
+)
 
 collection = client.get_collection(name="gita")
 
@@ -93,11 +95,19 @@ _HYBRID_CANDIDATE_K = 50
 # Cross-encoder reranking (BAAI/bge-reranker-v2-m3)
 #
 # Loaded lazily as a singleton. Off by default; enable with
-# KRISHNA_USE_RERANKER=true. Attempts CUDA, falls back to CPU on OOM.
+# KRISHNA_USE_RERANKER=true. Prefers the local model path, falls back to the
+# Hugging Face hub name. Attempts CUDA, falls back to CPU on OOM.
 # ---------------------------------------------------------------------------
 
 _RERANKER = None
-_RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
+_RERANKER_MODEL_PATH = os.environ.get(
+    "KRISHNA_RERANKER_MODEL_PATH",
+    r"C:\Models\bge-reranker-v2-m3"
+)
+_RERANKER_MODEL_NAME = "BAAI/bge-reranker-v2-m3"
+_RERANKER_BATCH_SIZE = int(
+    os.environ.get("KRISHNA_RERANKER_BATCH_SIZE", "16")
+)
 USE_RERANKER = os.environ.get("KRISHNA_USE_RERANKER", "").lower() == "true"
 
 
@@ -114,6 +124,21 @@ def _cuda_available():
         return False
 
 
+def _resolve_reranker_model():
+
+    """Return a usable model identifier/path for CrossEncoder.
+
+    Prefers the local path when it exists on disk, otherwise falls back to
+    the Hugging Face hub model name.
+    """
+
+    if os.path.isdir(_RERANKER_MODEL_PATH):
+
+        return _RERANKER_MODEL_PATH
+
+    return _RERANKER_MODEL_NAME
+
+
 def get_reranker():
 
     global _RERANKER
@@ -122,14 +147,13 @@ def get_reranker():
 
         return _RERANKER
 
+    model = _resolve_reranker_model()
+
     device = "cuda" if _cuda_available() else "cpu"
 
     try:
 
-        _RERANKER = CrossEncoder(
-            _RERANKER_MODEL,
-            device=device
-        )
+        _RERANKER = CrossEncoder(model, device=device)
 
     except Exception:
 
@@ -139,10 +163,7 @@ def get_reranker():
 
             try:
 
-                _RERANKER = CrossEncoder(
-                    _RERANKER_MODEL,
-                    device="cpu"
-                )
+                _RERANKER = CrossEncoder(model, device="cpu")
 
             except Exception:
 
@@ -283,19 +304,28 @@ def retrieve_verses_hybrid_reranked(query, n_results=3, rrf_top_n=30):
 
         pairs = [(query, doc) for doc in uniq_docs]
 
-        scores = reranker.predict(
-            pairs,
-            batch_size=32,
-            show_progress_bar=False
-        )
+        try:
 
-        ranked = sorted(
-            zip(uniq_keys, uniq_docs, scores),
-            key=lambda x: float(x[2]),
-            reverse=True
-        )
+            scores = reranker.predict(
+                pairs,
+                batch_size=_RERANKER_BATCH_SIZE,
+                show_progress_bar=False
+            )
 
-        final_keys = [k for k, _, _ in ranked]
+            ranked = sorted(
+                zip(uniq_keys, uniq_docs, scores),
+                key=lambda x: float(x[2]),
+                reverse=True
+            )
+
+            final_keys = [k for k, _, _ in ranked]
+
+        except Exception:
+
+            # Inference failure (e.g. CUDA OOM mid-batch): degrade gracefully
+            # to the RRF order rather than returning nothing.
+
+            final_keys = list(uniq_keys)
 
     else:
 
