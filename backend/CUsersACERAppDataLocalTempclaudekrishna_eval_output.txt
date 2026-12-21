@@ -1,9 +1,0 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Krishna AI RAG Evaluation
-============================================================
-Questions loaded: 41 from eval_questions.json
-
-------------------------------------------------------------
-RETRIEVAL METRICS (Hybrid: Dense + BM25 + RRF)
-------------------------------------------------------------
-Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 4720.32it/s]
