@@ -1,7 +1,7 @@
 from fastapi import FastAPI # type: ignore
 from pydantic import BaseModel # type: ignore
 
-from rag import retrieve_verses
+from rag import USE_RERANKER, retrieve_verses, retrieve_verses_hybrid_reranked
 from llm import generate_response
 
 
@@ -33,7 +33,15 @@ class ChatRequest(BaseModel):
 async def chat(request: ChatRequest):
 
     query = request.message
-    context, metadata = retrieve_verses(query)
+
+    if USE_RERANKER:
+
+        context, metadata = retrieve_verses_hybrid_reranked(query)
+
+    else:
+
+        context, metadata = retrieve_verses(query)
+
     response = generate_response(query, context)
 
     references = []
