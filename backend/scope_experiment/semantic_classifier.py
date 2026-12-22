@@ -341,3 +341,67 @@ def classify_question(
         latency_ms=round(latency_ms, 2),
         load_time_ms=round(load_time_ms, 2),
     )
+
+
+# ---------------------------------------------------------------------------
+# Task 5: Prototype-bank integrity audits.
+#
+# Two independent audits guard against prototype paraphrasing of benchmark
+# questions. Neither relies on simple string comparison alone.
+# ---------------------------------------------------------------------------
+
+def run_manual_audit_checklist() -> Dict[str, bool]:
+    """Placeholder checklist for human review of the prototype bank.
+
+    A human reviewer confirms each prototype is an independently authored
+    phrasing of philosophical / non-philosophical intent, not a rewording of
+    any benchmark question (sc01–sc30, the 41 eval, or the 15 unanswerable
+    questions). Review notes are recorded alongside the bank.
+
+    Returns a dict of checklist items (all False until reviewed).
+    """
+    return {
+        "all_prototypes_independently_authored": False,
+        "no_prototype_is_benchmark_rewording": False,
+        "no_prototype_shares_unique_entity_with_benchmark": False,
+        "category_labels_fixed_at_author_time": False,
+        "bank_size_appropriate_for_audit": False,
+    }
+
+
+def audit_prototype_bank(
+    benchmark_questions: List[str],
+    model_name: str = "all-MiniLM-L6-v2",
+    similarity_threshold: float = 0.85,
+) -> List[Tuple[str, str, float]]:
+    """Semantic-similarity audit: flag prototype–question pairs above threshold.
+
+    Embeds every prototype and every benchmark question using the embedding
+    model, computes pairwise cosine similarity, and returns pairs above the
+    threshold. This catches near-paraphrases that simple string comparison
+    would miss (e.g. paraphrased philosophical intent).
+
+    Returns:
+        List of (prototype_text, question_text, similarity) triples flagged for
+        manual review. Empty list means no high-similarity pairs found.
+    """
+    # Embed all prototypes once per (model, category).
+    prototype_entries: List[Tuple[str, str, List[float]]] = []  # (text, category, vec)
+    for category, texts in PROTOTYPE_BANK.items():
+        proto_vecs = _get_prototype_embeddings(model_name, category)
+        for text, vec in zip(texts, proto_vecs):
+            prototype_entries.append((text, category, vec))
+
+    # Embed benchmark questions.
+    question_vecs: List[Tuple[str, List[float]]] = []
+    for q in benchmark_questions:
+        question_vecs.append((q, embed_text(q, model_name)))
+
+    flagged: List[Tuple[str, str, float]] = []
+    for proto_text, _cat, proto_vec in prototype_entries:
+        for q_text, q_vec in question_vecs:
+            sim = _cosine_similarity(proto_vec, q_vec)
+            if sim > similarity_threshold:
+                flagged.append((proto_text, q_text, round(sim, 4)))
+
+    return flagged
