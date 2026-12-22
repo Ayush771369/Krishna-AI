@@ -12,8 +12,10 @@ Vocabulary / prototype bank is fixed per the approved design document.
 No tuning against the diagnostic benchmark is performed.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Dict, List, Tuple
+
+import time
 
 from sentence_transformers import SentenceTransformer
 
@@ -255,3 +257,87 @@ OUT_OF_SCOPE_CATEGORIES: List[str] = [
 for cat in PROTOTYPE_BANK:
     assert cat in CLASS_LABELS, f"missing label for category {cat!r}"
     assert len(PROTOTYPE_BANK[cat]) >= 1, f"no prototypes for category {cat!r}"
+
+
+@dataclass
+class SemanticResult:
+    """Result of classifying a single question with the semantic classifier."""
+
+    question: str
+    ground_truth: str  # "in_scope" or "out_of_scope"
+    predicted: str  # "in_scope" or "out_of_scope"
+    margin: float  # in_scope score - out_of_scope score
+    class_scores: Dict[str, Dict[str, float]]  # per-class scores per strategy
+    nearest_prototype_in: str  # prototype text with highest in-scope similarity
+    nearest_prototype_out: str  # prototype text with highest out-of-scope similarity
+    model_name: str  # embedding model used
+    strategy: str  # scoring strategy used
+    latency_ms: float  # per-query inference latency (embedding + scoring)
+    load_time_ms: float  # one-time model load time (0 if already cached)
+
+
+def _nearest_prototype(
+    q_vec: List[float], model_name: str, category: str
+) -> Tuple[str, float]:
+    """Return (prototype_text, similarity) of the closest prototype in a category."""
+    embeddings = _get_prototype_embeddings(model_name, category)
+    texts = PROTOTYPE_BANK[category]
+    best_text, best_sim = "", -2.0
+    for text, p_vec in zip(texts, embeddings):
+        sim = _cosine_similarity(q_vec, p_vec)
+        if sim > best_sim:
+            best_sim = sim
+            best_text = text
+    return best_text, best_sim
+
+
+def classify_question(
+    question: str,
+    ground_truth: str,
+    model_name: str = "all-MiniLM-L6-v2",
+    strategy: str = "max",
+    threshold: float = DEFAULT_THRESHOLD,
+) -> SemanticResult:
+    """Classify a question using the semantic prototype bank.
+
+    Decision rule: predicted = "in_scope" if margin > threshold, else
+    "out_of_scope". Default threshold is 0.0 (baseline only, not
+    statistically justified).
+    """
+    load_start = time.perf_counter()
+    model = load_embedding_model(model_name)
+    load_time_ms = (time.perf_counter() - load_start) * 1000.0
+
+    query_start = time.perf_counter()
+    q_vec = embed_text(question, model_name)
+    class_scores = score_question(question, model_name, strategy)
+    margin = compute_margin(class_scores, strategy)
+    latency_ms = (time.perf_counter() - query_start) * 1000.0
+
+    predicted = "in_scope" if margin > threshold else "out_of_scope"
+
+    # Nearest prototype per class (across all categories of that class).
+    nearest_in = ("", -2.0)
+    for cat in IN_SCOPE_CATEGORIES:
+        text, sim = _nearest_prototype(q_vec, model_name, cat)
+        if sim > nearest_in[1]:
+            nearest_in = (text, sim)
+    nearest_out = ("", -2.0)
+    for cat in OUT_OF_SCOPE_CATEGORIES:
+        text, sim = _nearest_prototype(q_vec, model_name, cat)
+        if sim > nearest_out[1]:
+            nearest_out = (text, sim)
+
+    return SemanticResult(
+        question=question,
+        ground_truth=ground_truth,
+        predicted=predicted,
+        margin=margin,
+        class_scores=class_scores,
+        nearest_prototype_in=nearest_in[0],
+        nearest_prototype_out=nearest_out[0],
+        model_name=model_name,
+        strategy=strategy,
+        latency_ms=round(latency_ms, 2),
+        load_time_ms=round(load_time_ms, 2),
+    )
