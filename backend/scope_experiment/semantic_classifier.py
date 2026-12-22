@@ -49,6 +49,116 @@ def embed_text(text: str, model_name: str = "all-MiniLM-L6-v2") -> List[float]:
     embedding = model.encode([text], convert_to_numpy=True, normalize_embeddings=True)[0]
     return _l2_normalize(embedding.tolist())
 
+
+# ---------------------------------------------------------------------------
+# Prototype embedding cache: (model_name, category) -> list of normalized vectors.
+# Precomputed once per model so scoring does not re-encode prototypes per query.
+# ---------------------------------------------------------------------------
+
+_PROTOTYPE_EMBEDDINGS: Dict[Tuple[str, str], List[List[float]]] = {}
+
+
+def _get_prototype_embeddings(model_name: str, category: str) -> List[List[float]]:
+    key = (model_name, category)
+    if key not in _PROTOTYPE_EMBEDDINGS:
+        model = load_embedding_model(model_name)
+        vecs = model.encode(
+            PROTOTYPE_BANK[category],
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+        )
+        _PROTOTYPE_EMBEDDINGS[key] = _l2_normalize_list(vecs.tolist())
+    return _PROTOTYPE_EMBEDDINGS[key]
+
+
+def _l2_normalize_list(vecs: List[List[float]]) -> List[List[float]]:
+    return [_l2_normalize(v) for v in vecs]
+
+
+def _cosine_similarity(a: List[float], b: List[float]) -> float:
+    return sum(x * y for x, y in zip(a, b))
+
+
+def _max_similarity(q_vec: List[float], prototypes: List[List[float]]) -> float:
+    if not prototypes:
+        return 0.0
+    return max(_cosine_similarity(q_vec, p) for p in prototypes)
+
+
+def _topk_similarity(
+    q_vec: List[float], prototypes: List[List[float]], k: int = 3
+) -> float:
+    if not prototypes:
+        return 0.0
+    sims = sorted(
+        (_cosine_similarity(q_vec, p) for p in prototypes), reverse=True
+    )
+    return sum(sims[:k]) / min(k, len(sims))
+
+
+def _category_balanced_similarity(
+    q_vec: List[float],
+    model_name: str,
+    categories: List[str],
+) -> float:
+    """Mean of per-category max similarity, equal weight per category.
+
+    Corrects prototype-count bias: a category with many prototypes does not
+    dominate a category with few.
+    """
+    if not categories:
+        return 0.0
+    category_maxes = [
+        _max_similarity(q_vec, _get_prototype_embeddings(model_name, cat))
+        for cat in categories
+    ]
+    return sum(category_maxes) / len(category_maxes)
+
+
+def score_question(
+    question: str,
+    model_name: str = "all-MiniLM-L6-v2",
+    strategy: str = "max",
+) -> Dict[str, Dict[str, float]]:
+    """Score a question against both classes using the given strategy.
+
+    Returns:
+        {
+            "in_scope":  {"max": float, "topk": float, "category_balanced": float},
+            "out_of_scope": {"max": float, "topk": float, "category_balanced": float},
+        }
+    """
+    q_vec = embed_text(question, model_name)
+
+    in_scope_cats = IN_SCOPE_CATEGORIES
+    out_of_scope_cats = OUT_OF_SCOPE_CATEGORIES
+
+    in_scope_protos = [
+        p for cat in in_scope_cats for p in _get_prototype_embeddings(model_name, cat)
+    ]
+    out_of_scope_protos = [
+        p for cat in out_of_scope_cats for p in _get_prototype_embeddings(model_name, cat)
+    ]
+
+    results: Dict[str, Dict[str, float]] = {}
+    for cls_name, protos, cats in (
+        ("in_scope", in_scope_protos, in_scope_cats),
+        ("out_of_scope", out_of_scope_protos, out_of_scope_cats),
+    ):
+        results[cls_name] = {
+            "max": _max_similarity(q_vec, protos),
+            "topk": _topk_similarity(q_vec, protos, k=3),
+            "category_balanced": _category_balanced_similarity(
+                q_vec, model_name, cats
+            ),
+        }
+    return results
+
+
+def compute_margin(class_scores: Dict[str, Dict[str, float]], strategy: str = "max") -> float:
+    """Decision margin = in_scope score - out_of_scope score for a strategy."""
+    return class_scores["in_scope"][strategy] - class_scores["out_of_scope"][strategy]
+
 # ---------------------------------------------------------------------------
 # Prototype bank: category -> list of prototype phrasings.
 # Each category gets 2-3 prototypes so the bank covers diverse concepts
