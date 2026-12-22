@@ -5,7 +5,9 @@
 backend/.env
 backend/__pycache__/
 backend/*.pyc
-
+backend/*.pytest_cache/
+backend/scope_experiment/__pycache__/
+backend/scope_experiment/*.pyc
 
 # =========================
 # FRONTEND
