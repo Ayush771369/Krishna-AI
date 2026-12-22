@@ -12,12 +12,12 @@ baseline, or any dataset file.
 import os
 import sys
 import time
+from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if backend_dir not in sys.path:
     sys.path.insert(0, backend_dir)
-
 from scope_experiment.classifier import classify_question as keyword_classify  # noqa: E402
 from scope_experiment.datasets import load_all_datasets  # noqa: E402
 from scope_experiment.semantic_classifier import (  # noqa: E402
@@ -54,6 +54,41 @@ def _clear_model_cache() -> None:
     import scope_experiment.semantic_classifier as sc
 
     sc._MODEL_CACHE.clear()
+
+
+def _is_model_cached(model_name: str) -> bool:
+    """Check if a sentence-transformers model is already in the HF cache.
+
+    Inspects the HF hub cache directory directly so no download is ever
+    attempted. Returns False if the model is not cached, so the runner can
+    skip it instead of hanging on a large download in an offline sandbox.
+    sentence-transformers model IDs may be stored with or without an org
+    prefix (e.g. ``all-MiniLM-L6-v2`` lives under
+    ``models--sentence-transformers--all-MiniLM-L6-v2``), so both forms are
+    checked.
+    """
+    cache_root = Path(os.path.expanduser("~")) / ".cache" / "huggingface" / "hub"
+    if not cache_root.is_dir():
+        return False
+
+    def _has_nonempty_snapshot(model_dir: Path) -> bool:
+        if not model_dir.is_dir():
+            return False
+        return any(
+            snapshot_dir.is_dir() and any(snapshot_dir.iterdir())
+            for snapshot_dir in model_dir.iterdir()
+        )
+
+    # Direct form: models--<org>--<name> (or models--<name> when no org).
+    if _has_nonempty_snapshot(cache_root / ("models--" + model_name.replace("/", "--"))):
+        return True
+    # sentence-transformers form: models--sentence-transformers--<name>.
+    if "/" not in model_name:
+        if _has_nonempty_snapshot(
+            cache_root / ("models--sentence-transformers--" + model_name)
+        ):
+            return True
+    return False
 
 
 def _metrics(results: List[Any]) -> Dict[str, Any]:
@@ -162,15 +197,29 @@ def _run_semantic_config(
     model_name: str,
     strategy: str,
     threshold: float = DEFAULT_THRESHOLD,
-) -> Tuple[List[SemanticResult], float, float]:
+) -> Tuple[List[SemanticResult], float, float, str | None]:
     """Run one semantic model×strategy×threshold config.
 
-    Returns (results, model_load_time_ms, avg_latency_ms).
+    Returns (results, model_load_time_ms, avg_latency_ms, error_message).
     Clears the model cache first so load time reflects a cold start.
+    If the model cannot be loaded, returns empty results with the error
+    message so the runner can continue with other models.
     """
     _clear_model_cache()
     load_start = time.perf_counter()
-    load_embedding_model(model_name)
+    if not _is_model_cached(model_name):
+        load_time_ms = (time.perf_counter() - load_start) * 1000.0
+        return (
+            [],
+            load_time_ms,
+            0.0,
+            f"model {model_name} not cached offline — download skipped",
+        )
+    try:
+        load_embedding_model(model_name)
+    except Exception as exc:  # model load failure (OOM, corrupt cache, etc.)
+        load_time_ms = (time.perf_counter() - load_start) * 1000.0
+        return [], load_time_ms, 0.0, str(exc)
     load_time_ms = (time.perf_counter() - load_start) * 1000.0
 
     results: List[SemanticResult] = []
@@ -183,7 +232,7 @@ def _run_semantic_config(
     avg_latency_ms = (
         sum(r.latency_ms for r in results) / len(results) if results else 0.0
     )
-    return results, load_time_ms, avg_latency_ms
+    return results, load_time_ms, avg_latency_ms, None
 
 
 def _semantic_metrics(results: List[SemanticResult]) -> Dict[str, Any]:
@@ -305,25 +354,45 @@ def run_evaluation(
     # Semantic results: both models × all strategies × default threshold
     # ------------------------------------------------------------------
     semantic_results: Dict[str, List[SemanticResult]] = {}
-    semantic_meta: Dict[str, Dict[str, float]] = {}  # config -> {load, latency}
+    semantic_meta: Dict[str, Dict[str, float]] = {}
+    semantic_errors: Dict[str, str] = {}  # config_key -> error message
+    available_configs: List[str] = []  # configs whose model loaded successfully
 
     for model_name in MODELS:
         for strategy in STRATEGIES:
             config_key = f"{model_name}::{strategy}"
-            res, load_ms, avg_latency_ms = _run_semantic_config(
+            res, load_ms, avg_latency_ms, err = _run_semantic_config(
                 items, model_name, strategy, threshold=DEFAULT_THRESHOLD
             )
+            if err:
+                semantic_errors[config_key] = err
+                continue
             semantic_results[config_key] = res
             semantic_meta[config_key] = {
                 "load_time_ms": load_ms,
                 "avg_latency_ms": avg_latency_ms,
             }
+            available_configs.append(config_key)
 
-    report_lines.append("## Semantic Classifier — Aggregate Metrics (threshold = 0.0)")
+    report_lines.append("## Aggregate Metrics")
     report_lines.append("")
+    report_lines.append(
+        "Semantic classifier results for both embedding models across all scoring "
+        "strategies, at the default threshold (margin > 0.0). Keyword baseline is "
+        "shown above for comparison."
+    )
+    report_lines.append("")
+    if semantic_errors:
+        report_lines.append("### Model load failures (skipped in metrics below)")
+        report_lines.append("")
+        for config_key, err in semantic_errors.items():
+            report_lines.append(f"- {config_key}: {err[:200]}")
+        report_lines.append("")
     for model_name in MODELS:
         for strategy in STRATEGIES:
             config_key = f"{model_name}::{strategy}"
+            if config_key not in semantic_results:
+                continue
             m = _semantic_metrics(semantic_results[config_key])
             meta = semantic_meta[config_key]
             report_lines.append(
@@ -354,23 +423,22 @@ def run_evaluation(
                 f"R={m['recall']:.3f} F1={m['f1']:.3f} Acc={m['accuracy']:.3f} "
                 f"TP={m['tp']} TN={m['tn']} FP={m['fp']} FN={m['fn']}"
             )
-        # Semantic
-        for model_name in MODELS:
-            for strategy in STRATEGIES:
-                config_key = f"{model_name}::{strategy}"
-                res = [
-                    semantic_classify(
-                        q, l, model_name=model_name, strategy=strategy,
-                        threshold=DEFAULT_THRESHOLD,
-                    )
-                    for _, q, l in subset
-                ]
-                m = _semantic_metrics(res)
-                lines.append(
-                    f"Semantic {model_name} | {strategy}: P={m['precision']:.3f} "
-                    f"R={m['recall']:.3f} F1={m['f1']:.3f} Acc={m['accuracy']:.3f} "
-                    f"TP={m['tp']} TN={m['tn']} FP={m['fp']} FN={m['fn']}"
+        # Semantic (only configs whose model loaded successfully)
+        for config_key in available_configs:
+            model_name, strategy = config_key.split("::", 1)
+            res = [
+                semantic_classify(
+                    q, l, model_name=model_name, strategy=strategy,
+                    threshold=DEFAULT_THRESHOLD,
                 )
+                for _, q, l in subset
+            ]
+            m = _semantic_metrics(res)
+            lines.append(
+                f"Semantic {model_name} | {strategy}: P={m['precision']:.3f} "
+                f"R={m['recall']:.3f} F1={m['f1']:.3f} Acc={m['accuracy']:.3f} "
+                f"TP={m['tp']} TN={m['tn']} FP={m['fp']} FN={m['fn']}"
+            )
         lines.append("")
         return lines
 
@@ -398,17 +466,16 @@ def run_evaluation(
         for variant in KEYWORD_VARIANTS:
             res = [keyword_classify(q, l, variant=variant) for _, q, l in subset]
             out[f"keyword_variant_{variant}"] = _metrics(res)
-        for model_name in MODELS:
-            for strategy in STRATEGIES:
-                config_key = f"{model_name}::{strategy}"
-                res = [
-                    semantic_classify(
-                        q, l, model_name=model_name, strategy=strategy,
-                        threshold=DEFAULT_THRESHOLD,
-                    )
-                    for _, q, l in subset
-                ]
-                out[config_key] = _semantic_metrics(res)
+        for config_key in available_configs:
+            model_name, strategy = config_key.split("::", 1)
+            res = [
+                semantic_classify(
+                    q, l, model_name=model_name, strategy=strategy,
+                    threshold=DEFAULT_THRESHOLD,
+                )
+                for _, q, l in subset
+            ]
+            out[config_key] = _semantic_metrics(res)
         return out
 
     report_lines.append("### Hard-positive recall (sc01–sc15, ground truth = in_scope)")
@@ -453,19 +520,33 @@ def run_evaluation(
     report_lines.append(
         "|---|---|---|---|---|---|---|---|---|---|---|"
     )
-    for thresh in SENSITIVITY_THRESHOLDS:
-        res = [
-            semantic_classify(
-                q, l, model_name="all-MiniLM-L6-v2", strategy="max",
-                threshold=thresh,
+    # Sensitivity on the first available config (MiniLM × max preferred).
+    sens_config = next(
+        (c for c in available_configs if c.startswith("all-MiniLM-L6-v2::max")),
+        available_configs[0] if available_configs else None,
+    )
+    if sens_config:
+        model_name, strategy = sens_config.split("::", 1)
+        for thresh in SENSITIVITY_THRESHOLDS:
+            res = [
+                semantic_classify(
+                    q, l, model_name=model_name, strategy=strategy,
+                    threshold=thresh,
+                )
+                for _, q, l in items
+            ]
+            m = _semantic_metrics(res)
+            report_lines.append(
+                f"| {thresh:+.1f} | {m['precision']:.3f} | {m['recall']:.3f} | "
+                f"{m['f1']:.3f} | {m['accuracy']:.3f} | {m['specificity']:.3f} | "
+                f"{m['tp']} | {m['tn']} | {m['fp']} | {m['fn']} |"
             )
-            for _, q, l in items
-        ]
-        m = _semantic_metrics(res)
+    else:
         report_lines.append(
-            f"| {thresh:+.1f} | {m['precision']:.3f} | {m['recall']:.3f} | "
-            f"{m['f1']:.3f} | {m['accuracy']:.3f} | {m['specificity']:.3f} | "
-            f"{m['tp']} | {m['tn']} | {m['fp']} | {m['fn']} |"
+            "| — | — | — | — | — | — | — | — | — | — |"
+        )
+        report_lines.append(
+            "| *No semantic model loaded — sensitivity analysis unavailable.* |"
         )
     report_lines.append("")
 
@@ -475,10 +556,10 @@ def run_evaluation(
     report_lines.append("## Model Comparison (load time, CPU inference latency)")
     report_lines.append("")
     report_lines.append(
-        "| Model | Dimension | Approx. size | Load time | Avg latency/question |"
+        "| Model | Dimension | Approx. size | Load time | Avg latency/question | Status |"
     )
     report_lines.append(
-        "|---|---|---|---|---|"
+        "|---|---|---|---|---|---|"
     )
     model_info = {
         "all-MiniLM-L6-v2": ("384", "~80 MB"),
@@ -486,10 +567,30 @@ def run_evaluation(
     }
     for model_name in MODELS:
         dim, size = model_info[model_name]
-        load_ms = semantic_meta[f"{model_name}::max"]["load_time_ms"]
-        latency_ms = semantic_meta[f"{model_name}::max"]["avg_latency_ms"]
+        # Find any config for this model that loaded successfully
+        model_configs = [c for c in available_configs if c.startswith(model_name + "::")]
+        if model_configs:
+            config_key = model_configs[0]
+            meta = semantic_meta[config_key]
+            load_ms = meta["load_time_ms"]
+            latency_ms = meta["avg_latency_ms"]
+            status = "loaded"
+        elif model_name in [c.split("::")[0] for c in semantic_errors]:
+            # Model failed to load
+            err = semantic_errors[f"{model_name}::max"]
+            load_ms = 0.0
+            latency_ms = 0.0
+            status = f"failed: {err[:100]}"
+            report_lines.append(
+                f"| {model_name} | {dim} | {size} | — | — | {status} |"
+            )
+            continue
+        else:
+            load_ms = 0.0
+            latency_ms = 0.0
+            status = "not attempted"
         report_lines.append(
-            f"| {model_name} | {dim} | {size} | {load_ms:.0f}ms | {latency_ms:.1f}ms |"
+            f"| {model_name} | {dim} | {size} | {load_ms:.0f}ms | {latency_ms:.1f}ms | {status} |"
         )
     report_lines.append("")
     report_lines.append(
@@ -509,19 +610,19 @@ def run_evaluation(
             report_lines.append(f"### {qid}: {q}")
             report_lines.append("")
             report_lines.append(f"- Ground truth: {label}")
-            for model_name in MODELS:
-                for strategy in STRATEGIES:
-                    r = semantic_classify(
-                        q, label, model_name=model_name, strategy=strategy,
-                        threshold=DEFAULT_THRESHOLD,
-                    )
-                    report_lines.append(
-                        f"- {model_name} | {strategy}: predicted={r.predicted}, "
-                        f"margin={r.margin:.3f}, "
-                        f"nearest_in=({r.nearest_prototype_in}), "
-                        f"nearest_out=({r.nearest_prototype_out}), "
-                        f"latency={r.latency_ms}ms"
-                    )
+            for config_key in available_configs:
+                model_name, strategy = config_key.split("::", 1)
+                r = semantic_classify(
+                    q, label, model_name=model_name, strategy=strategy,
+                    threshold=DEFAULT_THRESHOLD,
+                )
+                report_lines.append(
+                    f"- {model_name} | {strategy}: predicted={r.predicted}, "
+                    f"margin={r.margin:.3f}, "
+                    f"nearest_in=({r.nearest_prototype_in}), "
+                    f"nearest_out=({r.nearest_prototype_out}), "
+                    f"latency={r.latency_ms}ms"
+                )
             report_lines.append("")
 
     # ------------------------------------------------------------------
@@ -529,23 +630,36 @@ def run_evaluation(
     # ------------------------------------------------------------------
     report_lines.append("## Per-Question Traces")
     report_lines.append("")
-    report_lines.append("### Semantic — all-MiniLM-L6-v2 | max | threshold = 0.0")
-    report_lines.append("")
-    report_lines.append(
-        "| Question | Ground truth | Predicted | Margin | Nearest in-scope prototype | Nearest out-of-scope prototype | Latency |"
+    # Use the first available config for traces (MiniLM × max preferred).
+    trace_config = next(
+        (c for c in available_configs if c.startswith("all-MiniLM-L6-v2::max")),
+        available_configs[0] if available_configs else None,
     )
-    report_lines.append(
-        "|---|---|---|---|---|---|---|"
-    )
-    for qid, q, label in items:
-        r = semantic_classify(
-            q, label, model_name="all-MiniLM-L6-v2", strategy="max",
-            threshold=DEFAULT_THRESHOLD,
-        )
-        q_short = q.replace("|", "\\|")
+    if trace_config:
+        model_name, strategy = trace_config.split("::", 1)
         report_lines.append(
-            f"| {q_short} | {r.ground_truth} | {r.predicted} | {r.margin:.3f} | "
-            f"{r.nearest_prototype_in} | {r.nearest_prototype_out} | {r.latency_ms}ms |"
+            f"### Semantic — {model_name} | {strategy} | threshold = {DEFAULT_THRESHOLD}"
+        )
+        report_lines.append("")
+        report_lines.append(
+            "| Question | Ground truth | Predicted | Margin | Nearest in-scope prototype | Nearest out-of-scope prototype | Latency |"
+        )
+        report_lines.append(
+            "|---|---|---|---|---|---|---|"
+        )
+        for qid, q, label in items:
+            r = semantic_classify(
+                q, label, model_name=model_name, strategy=strategy,
+                threshold=DEFAULT_THRESHOLD,
+            )
+            q_short = q.replace("|", "\\|")
+            report_lines.append(
+                f"| {q_short} | {r.ground_truth} | {r.predicted} | {r.margin:.3f} | "
+                f"{r.nearest_prototype_in} | {r.nearest_prototype_out} | {r.latency_ms}ms |"
+            )
+    else:
+        report_lines.append(
+            "*No semantic model loaded — per-question traces unavailable.*"
         )
     report_lines.append("")
 
