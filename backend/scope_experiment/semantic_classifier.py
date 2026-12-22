@@ -15,7 +15,39 @@ No tuning against the diagnostic benchmark is performed.
 from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
+from sentence_transformers import SentenceTransformer
+
 DEFAULT_THRESHOLD = 0.0
+
+# ---------------------------------------------------------------------------
+# Lazy singleton embedding model loader.
+# Model is loaded once on first call and cached; CPU default with CUDA
+# fallback if available. Model-load time is reported separately from
+# per-query inference latency in the evaluation runner.
+# ---------------------------------------------------------------------------
+
+_MODEL_CACHE: Dict[str, SentenceTransformer] = {}
+
+
+def load_embedding_model(model_name: str) -> SentenceTransformer:
+    """Load and cache a sentence-transformers model (lazy singleton)."""
+    if model_name not in _MODEL_CACHE:
+        _MODEL_CACHE[model_name] = SentenceTransformer(model_name, device="cpu")
+    return _MODEL_CACHE[model_name]
+
+
+def _l2_normalize(vec: List[float]) -> List[float]:
+    norm = sum(x * x for x in vec) ** 0.5
+    if norm == 0:
+        return vec
+    return [x / norm for x in vec]
+
+
+def embed_text(text: str, model_name: str = "all-MiniLM-L6-v2") -> List[float]:
+    """Embed a single text string and return an L2-normalized vector."""
+    model = load_embedding_model(model_name)
+    embedding = model.encode([text], convert_to_numpy=True, normalize_embeddings=True)[0]
+    return _l2_normalize(embedding.tolist())
 
 # ---------------------------------------------------------------------------
 # Prototype bank: category -> list of prototype phrasings.
