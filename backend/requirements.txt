@@ -4,5 +4,6 @@ chromadb
 openai
 python-dotenv
 numpy
+rank-bm25
 sentence-transformers
 torch

@@ -8,8 +8,8 @@ from prompts import SYSTEM_PROMPT
 load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent / ".env")
 
 client = OpenAI(
-    base_url="http://localhost:11434/v1",
-    api_key="ollama",  # Ollama doesn't require a real key, but OpenAI client needs one
+    base_url="https://api.groq.com/openai/v1",
+    api_key=os.getenv("GROQ_API_KEY"),
 )
 
 
@@ -38,7 +38,7 @@ def generate_response(query, context, metadatas=None):
     """
 
     response = client.chat.completions.create(
-        model="qwen3:4b",
+        model="llama-3.1-8b-instant",
         messages=[
             {
                 "role": "user",
