@@ -5,6 +5,23 @@ from rag import USE_RERANKER, retrieve_verses, retrieve_verses_hybrid_reranked
 from llm import generate_response
 
 
+# Phrases the model uses (per the updated SYSTEM_PROMPT) to signal that a
+# question is out of Krishna AI's scope and it is declining to answer.
+_DECLINE_PHRASES = [
+    "outside krishna ai's scope",
+    "outside my scope",
+    "falls outside my scope",
+    "falls outside my purpose",
+    "outside my purpose",
+    "falls outside krishna ai's scope",
+]
+
+
+def _looks_like_decline(response: str) -> bool:
+
+    lowered = response.lower()
+    return any(phrase in lowered for phrase in _DECLINE_PHRASES)
+
 
 app = FastAPI()
 
@@ -46,10 +63,13 @@ async def chat(request: ChatRequest):
 
     references = []
 
-    for item in metadata:
-        references.append(
-            f"Bhagavad Gita {item['chapter']}.{item['verse']}"
-        )
+    # If the model declined the question (out of scope), do not attach
+    # retrieved-verse citations even though retrieval ran unconditionally.
+    if not _looks_like_decline(response):
+        for item in metadata:
+            references.append(
+                f"Bhagavad Gita {item['chapter']}.{item['verse']}"
+            )
 
     return {
         "response": response,
