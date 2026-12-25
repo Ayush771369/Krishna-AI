@@ -2,7 +2,11 @@ import os # type: ignore
 import chromadb # type: ignore
 import re
 from rank_bm25 import BM25Okapi # type: ignore
-from sentence_transformers import CrossEncoder # type: ignore
+
+# CrossEncoder is imported lazily inside get_reranker() so the heavy
+# torch/transformers stack is not pulled in at app startup. The reranker is
+# off by default (USE_RERANKER=False), so importing it eagerly wastes the
+# limited memory available on small deploy targets.
 
 client = chromadb.PersistentClient(
     path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "db")
@@ -146,6 +150,8 @@ def get_reranker():
     if _RERANKER is not None:
 
         return _RERANKER
+
+    from sentence_transformers import CrossEncoder # type: ignore
 
     model = _resolve_reranker_model()
 
