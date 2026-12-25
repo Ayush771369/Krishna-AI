@@ -42,7 +42,7 @@ async def chat(request: ChatRequest):
 
         context, metadata = retrieve_verses(query)
 
-    response = generate_response(query, context)
+    response = generate_response(query, context, metadata)
 
     references = []
 

@@ -13,7 +13,18 @@ client = OpenAI(
 )
 
 
-def generate_response(query, context):
+def generate_response(query, context, metadatas=None):
+
+    # Label each verse with its chapter and verse so the model can cite
+    # precisely (e.g. "Bhagavad Gita 2.47") rather than guessing.
+    if metadatas:
+        verse_lines = context.split("\n")
+        labeled = []
+        for line, meta in zip(verse_lines, metadatas):
+            chapter = meta.get("chapter", "?") if meta else "?"
+            verse_num = meta.get("verse", "?") if meta else "?"
+            labeled.append(f"Bhagavad Gita {chapter}.{verse_num}: {line}")
+        context = "\n".join(labeled)
 
     prompt = f"""
     {SYSTEM_PROMPT}
