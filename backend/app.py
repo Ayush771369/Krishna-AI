@@ -1,3 +1,4 @@
+import os # type: ignore
 from fastapi import FastAPI # type: ignore
 from pydantic import BaseModel # type: ignore
 
@@ -28,8 +29,13 @@ app = FastAPI()
 
 @app.on_event("startup")
 def _startup():
-    """Warm up the embedding model so the first request isn't slow."""
-    warm_up()
+    """Optionally warm up the embedding model so the first request isn't slow.
+
+    Disabled by default to avoid OOM on memory-constrained deploy targets
+    (e.g. Render free tier at 512Mi). Enable with KRISHNA_WARM_UP=true.
+    """
+    if os.environ.get("KRISHNA_WARM_UP", "").lower() == "true":
+        warm_up()
 
 @app.get("/")
 def home():
