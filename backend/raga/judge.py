@@ -11,10 +11,17 @@ import json
 import os
 import re
 import time
+from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 
-JUDGE_MODEL = os.getenv("RAGA_JUDGE_MODEL", "llama-3.3-70b-versatile")
+# Load .env from the project root (parent of backend/) so GROQ_API_KEY is
+# available even when judge.py is imported without llm.py having run first.
+load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent.parent / ".env")
+
+
+JUDGE_MODEL = os.getenv("RAGA_JUDGE_MODEL", "openai/gpt-oss-20b")
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 
 MAX_RETRIES = 3

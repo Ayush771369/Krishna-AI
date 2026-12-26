@@ -1,0 +1,211 @@
+{
+  "retrieval": {},
+  "generation": {
+    "n_questions": 10,
+    "faithfulness_rate": 0.0,
+    "relevance_rate": 0.0,
+    "citation_grounding_rate": 0.0,
+    "per_question": [
+      {
+        "id": "q01",
+        "question": "What did Dhritarashtra ask Sanjaya about the armies gathered at Kurukshetra?",
+        "gold_verse": [
+          1,
+          1
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q02",
+        "question": "What was Arjuna's state of mind when he saw his relatives and teachers on the battlefield?",
+        "gold_verse": [
+          1,
+          28
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q03",
+        "question": "What does Krishna say about grieving for those who are wise and know the nature of the self?",
+        "gold_verse": [
+          2,
+          11
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q04",
+        "question": "How does Krishna explain that the embodied self passes through childhood, youth, and old age?",
+        "gold_verse": [
+          2,
+          13
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q05",
+        "question": "What does Krishna say about the soul being unborn, eternal, and never destroyed?",
+        "gold_verse": [
+          2,
+          20
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q06",
+        "question": "How does Krishna compare changing bodies to changing clothes?",
+        "gold_verse": [
+          2,
+          22
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q07",
+        "question": "What does Krishna teach about performing one's duty without being attached to the results?",
+        "gold_verse": [
+          2,
+          47
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q08",
+        "question": "What does Krishna mean by equanimity in success and failure?",
+        "gold_verse": [
+          2,
+          48
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q09",
+        "question": "How does Krishna describe yoga as skillfulness in action?",
+        "gold_verse": [
+          2,
+          50
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      },
+      {
+        "id": "q10",
+        "question": "What happens when a person repeatedly thinks about objects and develops attachment to them?",
+        "gold_verse": [
+          2,
+          62
+        ],
+        "answer": "",
+        "citations": [],
+        "grounded_citations": [],
+        "citation_grounding": null,
+        "gold_verse_retrieved_top3": false,
+        "gold_verse_retrieved_top5": false,
+        "gold_verse_retrieved_top10": false,
+        "faithfulness": null,
+        "answer_relevance": null,
+        "faithfulness_reason": "no reason",
+        "relevance_reason": "no reason"
+      }
+    ],
+    "wall_time_ms": 0.63
+  },
+  "system": {
+    "retrieval_p50_ms": 0.0,
+    "retrieval_p95_ms": 0.0,
+    "generation_p50_ms": 0.0,
+    "generation_p95_ms": 0.0,
+    "failure_rate": 0.0,
+    "failures": 0,
+    "n_queries": 10
+  }
+}
