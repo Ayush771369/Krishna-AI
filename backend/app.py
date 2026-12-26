@@ -1,7 +1,7 @@
 from fastapi import FastAPI # type: ignore
 from pydantic import BaseModel # type: ignore
 
-from rag import USE_RERANKER, retrieve_verses, retrieve_verses_hybrid_reranked
+from rag import USE_RERANKER, retrieve_verses, retrieve_verses_hybrid_reranked, warm_up
 from llm import generate_response
 
 
@@ -24,6 +24,12 @@ def _looks_like_decline(response: str) -> bool:
 
 
 app = FastAPI()
+
+
+@app.on_event("startup")
+def _startup():
+    """Warm up the embedding model so the first request isn't slow."""
+    warm_up()
 
 @app.get("/")
 def home():

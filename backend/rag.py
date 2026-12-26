@@ -14,6 +14,26 @@ client = chromadb.PersistentClient(
 
 collection = client.get_collection(name="gita")
 
+_WARMED_UP = False
+
+
+def warm_up(query: str = "warm-up") -> None:
+    """Pre-load the ChromaDB embedding model so the first real query isn't slow.
+
+    The sentence-transformers model inside ChromaDB loads lazily on the first
+    ``collection.query()`` call, which can take ~20s on cold start. Running a
+    dummy query during initialization pays that cost once up front.
+    """
+    global _WARMED_UP
+    if _WARMED_UP:
+        return
+    try:
+        collection.query(query_texts=[query], n_results=1)
+    except Exception:
+        # Warm-up is best-effort; a failure here must not block startup.
+        pass
+    _WARMED_UP = True
+
 def retrieve_verses(query, n_results=3):
 
     results = collection.query(
