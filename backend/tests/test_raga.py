@@ -99,3 +99,14 @@ def test_write_reports_creates_files(tmp_path):
     write_markdown_report(result, tmp_path / "out.md")
     assert (tmp_path / "out.json").exists()
     assert (tmp_path / "out.md").exists()
+
+
+def test_raga_smoke_run_skips_without_key(monkeypatch):
+    """End-to-end smoke run without a judge API key: completes offline."""
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    from raga.runner import run_raga
+
+    result = run_raga(limit=1, judge=True)
+    assert set(result) == {"retrieval", "generation", "system"}
+    assert result["system"]["n_queries"] == 1
+    assert result["generation"]["n_questions"] == 1
